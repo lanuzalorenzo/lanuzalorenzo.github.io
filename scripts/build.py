@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://lanuzalorenzo.github.io"
-VERSION_CSS = "20261126d"
+VERSION_CSS = "20261128a"
 VERSION_JS = "20261126a"
 OG_IMAGE = f"{SITE}/assets/social/og-image.jpg?v=20261105b"
 OG_IMAGE_ALT = "Lorenzo Lanuza — Senior Software Engineer &amp; Architect, .NET y Cloud Security"
