@@ -9,7 +9,7 @@ Sitio estático de presentación profesional, experiencia, especialidades y proy
 - **Perfil:** presentación, especialidades, formación y certificaciones.
 - **Experiencia:** trayectoria profesional.
 - **Proyectos:** Comicteca como aplicación principal, el Portfolio de seguridad con `EcommerceApi` como banco de pruebas, `eventos-api` como laboratorio asíncrono, e IA aplicada.
-- **Comicteca:** la aplicación principal, con el estado real de 27 controles y límites —aplicación, controles compartidos, identidad y datos, CI y alcance declarado— y enlace a su prueba.
+- **Comicteca:** la aplicación principal, con el estado real de 27 controles y límites —aplicación, controles compartidos, identidad y datos, CI y alcance declarado— y enlace a su prueba. El cliente Android, en .NET MAUI y solo para Android —instalación por APK, sin Google Play—, tiene su fila en la ficha, con enlace al repositorio.
 - **Portfolio de seguridad:** doce módulos y un laboratorio final con [evidencias indexadas](https://github.com/lanuzalorenzo/portfolio-ciberseguridad-lorenzo/blob/main/laboratorio-final/evidencias/README.md) por tipo y fecha.
 - **IA aplicada:** guías y experimentos de IA local con Ollama, con criterio y límites.
 - **El banco de pruebas (`EcommerceApi`):** el estado real de 28 controles y límites, con enlace a la evidencia de cada uno.

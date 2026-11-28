@@ -294,7 +294,7 @@ main > section[tabindex="-1"]:focus { outline: none; }
   .contact-section { gap: 45px; }
   .site-footer { padding-inline: 24px; }
   .workload-section .spec-row, .ai-section .spec-row, .portfolio-section .spec-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 5px; }
-  .workload-section .spec-name, .ai-section .spec-name, .portfolio-section .spec-copy { grid-column: 1 / -1; }
+  .workload-section .spec-name, .workload-section .spec-copy, .ai-section .spec-name, .portfolio-section .spec-copy { grid-column: 1 / -1; }
   .workload-section .spec-row .module-status, .ai-section .spec-row .module-status, .portfolio-section .spec-row .module-status { grid-column: 1; justify-self: start; }
   .workload-section .spec-row .module-link, .workload-section .spec-none, .ai-section .spec-row .module-link, .ai-section .spec-none, .portfolio-section .spec-row .module-link, .portfolio-section .spec-none { grid-column: 2; justify-self: end; }
 }
