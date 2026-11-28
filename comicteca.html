@@ -31,7 +31,7 @@
     <link rel="icon" href="favicon.png?v=20261105a" sizes="180x180" type="image/png">
     <link rel="apple-touch-icon" href="assets/marca/apple-touch-icon.png?v=20261105a" sizes="180x180">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
-    <link rel="stylesheet" href="styles.css?v=20261126d">
+    <link rel="stylesheet" href="styles.css?v=20261128a">
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -65,7 +65,7 @@
           <div class="section-heading">
             <p class="eyebrow">La aplicación principal</p>
             <h1 id="workload-title">Comicteca, control a control.</h1>
-            <p class="portfolio-intro">Comicteca es la aplicación principal <a class="portfolio-workload" href="portfolio.html">del portfolio</a>: una herramienta de uso propio para llevar mi colección de cómics, no un producto. La forman una web Blazor WebAssembly y una API .NET 10 sobre SQLite en local; el cliente Android, en .NET MAUI, está en diseño. Los controles compartidos —CORS, cabeceras y CSP, límite por IP, ProblemDetails, salud, Docker sin root, CodeQL y Trivy— llegan aquí después de estar en verde en el <a class="portfolio-workload" href="api.html">banco de pruebas</a>. Lo que sigue es lo que puedo demostrar hoy, con enlace a su prueba; el despliegue sigue pendiente y el aviso de novedades, en diseño.</p>
+            <p class="portfolio-intro">Comicteca es la aplicación principal <a class="portfolio-workload" href="portfolio.html">del portfolio</a>: una herramienta de uso propio para llevar mi colección de cómics, no un producto. La forman una web Blazor WebAssembly y una API .NET 10 sobre SQLite en local. Los controles compartidos —CORS, cabeceras y CSP, límite por IP, ProblemDetails, salud, Docker sin root, CodeQL y Trivy— llegan aquí después de estar en verde en el <a class="portfolio-workload" href="api.html">banco de pruebas</a>. Lo que sigue es lo que puedo demostrar hoy, con enlace a su prueba; el despliegue sigue pendiente y el aviso de novedades, en diseño.</p>
           </div>
 
             <div class="project-visual page-diagram">
@@ -110,8 +110,8 @@
           </div>
 
           <div class="portfolio-controls">
-            <p>5 grupos · 27 controles y límites.</p>
-            <button class="portfolio-expand" type="button" data-expand-all="#comicteca" aria-expanded="false" aria-controls="comicteca-aplicacion comicteca-controles comicteca-identidad comicteca-entrega comicteca-alcance">Desplegar todos</button>
+            <p>5 grupos de controles · 27 controles y límites.</p>
+            <button class="portfolio-expand" type="button" data-expand-all="#comicteca" aria-expanded="false" aria-controls="comicteca-aplicacion comicteca-controles comicteca-identidad comicteca-entrega comicteca-alcance comicteca-android">Desplegar todos</button>
           </div>
 
           <div class="module-groups">
@@ -316,20 +316,29 @@
               </div>
             </details>
 
-          </div>
-
-          <div class="client-note">
             <p class="lab-label">Cliente Android</p>
-            <div class="spec-table" role="list" aria-label="Cliente Android">
-              <div class="spec-row" role="listitem">
-                <div class="spec-copy">
-                  <span class="spec-name">Cliente Android en .NET MAUI</span>
-                  <span class="spec-detail">Solo Android, sobre la misma API y la sesión de Entra ID; se instala por APK, sin Google Play. En construcción en la rama <code>android</code>, todavía sin APK probado. Los controles de la API están en el <a class="portfolio-workload" href="portfolio.html">portfolio de seguridad</a>.</span>
+
+            <details class="module-group" id="comicteca-android">
+              <summary class="module-group-head">
+                <span class="group-dot" aria-hidden="true"></span>
+                <span class="group-title">Aplicación móvil</span>
+                <span class="group-count">1 previsto</span>
+                <span class="group-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="module-group-body">
+                <div class="spec-table" role="list">
+                  <div class="spec-row" role="listitem">
+                    <div class="spec-copy">
+                      <span class="spec-name">Cliente Android en .NET MAUI</span>
+                      <span class="spec-detail">Previsto para Android, sobre la misma API y Entra ID; instalación por APK, sin Google Play.</span>
+                    </div>
+                    <span class="module-status status-design">Diseño</span>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca" target="_blank" rel="noreferrer">repositorio <span aria-hidden="true">↗</span></a>
+                  </div>
                 </div>
-                <span class="module-status status-design">Diseño</span>
-                <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca" target="_blank" rel="noreferrer">repositorio <span aria-hidden="true">↗</span></a>
               </div>
-            </div>
+            </details>
+
           </div>
 
           <div class="portfolio-cta">

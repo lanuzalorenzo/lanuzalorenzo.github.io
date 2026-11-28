@@ -405,8 +405,6 @@ main > section[tabindex="-1"]:focus { outline: none; }
 .module-groups > .module-group:first-child { border-top: 1px solid var(--line); }
 .lab-label { margin: 0; padding: 20px 0 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
 .module-group + .lab-label { padding-top: 64px; }
-.client-note { padding-bottom: 24px; border-top: 1px solid var(--line); }
-.client-note .spec-table { border-top: 0; }
 .module-group { border-bottom: 1px solid var(--line); }
 .module-group-head { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 14px; padding: 20px 0; cursor: pointer; list-style: none; }
 .module-group-head::-webkit-details-marker { display: none; }
