@@ -5,7 +5,7 @@
           <div class="section-heading">
             <p class="eyebrow">La aplicación principal</p>
             <h1 id="workload-title">Comicteca, control a control.</h1>
-            <p class="portfolio-intro">Comicteca es la aplicación principal <a class="portfolio-workload" href="portfolio.html">del portfolio</a>: una herramienta de uso propio para llevar mi colección de cómics, no un producto. La forman una web Blazor WebAssembly y una API .NET 10 sobre SQLite en local. Los controles compartidos —CORS, cabeceras y CSP, límite por IP, ProblemDetails, salud, Docker sin root, CodeQL y Trivy— llegan aquí después de estar en verde en el <a class="portfolio-workload" href="api.html">banco de pruebas</a>. Lo que sigue es lo que puedo demostrar hoy, con enlace a su prueba; el despliegue sigue pendiente y el aviso de novedades, en diseño.</p>
+            <p class="portfolio-intro">Comicteca es la aplicación principal <a class="portfolio-workload" href="portfolio.html">del portfolio</a>: una herramienta de uso propio para llevar mi colección de cómics, no un producto. La forman una web Blazor WebAssembly y una API .NET 10 sobre SQLite en local; el cliente Android, en .NET MAUI, está en diseño. Los controles compartidos —CORS, cabeceras y CSP, límite por IP, ProblemDetails, salud, Docker sin root, CodeQL y Trivy— llegan aquí después de estar en verde en el <a class="portfolio-workload" href="api.html">banco de pruebas</a>. Lo que sigue es lo que puedo demostrar hoy, con enlace a su prueba; el despliegue sigue pendiente y el aviso de novedades, en diseño.</p>
           </div>
 
             <div class="project-visual page-diagram">
@@ -256,6 +256,20 @@
               </div>
             </details>
 
+          </div>
+
+          <div class="client-note">
+            <p class="lab-label">Cliente Android</p>
+            <div class="spec-table" role="list" aria-label="Cliente Android">
+              <div class="spec-row" role="listitem">
+                <div class="spec-copy">
+                  <span class="spec-name">Cliente Android en .NET MAUI</span>
+                  <span class="spec-detail">Solo Android, sobre la misma API y la sesión de Entra ID; se instala por APK, sin Google Play. En construcción en la rama <code>android</code>, todavía sin APK probado. Los controles de la API están en el <a class="portfolio-workload" href="portfolio.html">portfolio de seguridad</a>.</span>
+                </div>
+                <span class="module-status status-design">Diseño</span>
+                <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca" target="_blank" rel="noreferrer">repositorio <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
           </div>
 
           <div class="portfolio-cta">

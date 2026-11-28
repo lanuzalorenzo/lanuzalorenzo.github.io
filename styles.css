@@ -294,7 +294,7 @@ main > section[tabindex="-1"]:focus { outline: none; }
   .contact-section { gap: 45px; }
   .site-footer { padding-inline: 24px; }
   .workload-section .spec-row, .ai-section .spec-row, .portfolio-section .spec-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 5px; }
-  .workload-section .spec-name, .ai-section .spec-name, .portfolio-section .spec-copy { grid-column: 1 / -1; }
+  .workload-section .spec-name, .workload-section .spec-copy, .ai-section .spec-name, .portfolio-section .spec-copy { grid-column: 1 / -1; }
   .workload-section .spec-row .module-status, .ai-section .spec-row .module-status, .portfolio-section .spec-row .module-status { grid-column: 1; justify-self: start; }
   .workload-section .spec-row .module-link, .workload-section .spec-none, .ai-section .spec-row .module-link, .ai-section .spec-none, .portfolio-section .spec-row .module-link, .portfolio-section .spec-none { grid-column: 2; justify-self: end; }
 }
@@ -405,6 +405,8 @@ main > section[tabindex="-1"]:focus { outline: none; }
 .module-groups > .module-group:first-child { border-top: 1px solid var(--line); }
 .lab-label { margin: 0; padding: 20px 0 8px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
 .module-group + .lab-label { padding-top: 64px; }
+.client-note { padding-bottom: 24px; border-top: 1px solid var(--line); }
+.client-note .spec-table { border-top: 0; }
 .module-group { border-bottom: 1px solid var(--line); }
 .module-group-head { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 14px; padding: 20px 0; cursor: pointer; list-style: none; }
 .module-group-head::-webkit-details-marker { display: none; }
