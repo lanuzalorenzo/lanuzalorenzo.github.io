@@ -1,0 +1,61 @@
+name: Estados frente a las fuentes
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: estados
+  cancel-in-progress: true
+
+jobs:
+  comprobar:
+    name: Comparar la web con las matrices de capacidades
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Comprobar los estados
+        id: check
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 scripts/check_estados_web.py | tee informe-estados.txt
+
+      - name: Abrir o actualizar el aviso
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          gh label create estados --force --color FBCA04 \
+            --description "La web no coincide con la matriz de capacidades" >/dev/null
+          abiertos=$(gh issue list --label estados --state open --json number --jq '.[].number')
+          if [ -n "$abiertos" ]; then
+            for numero in $abiertos; do
+              gh issue comment "$numero" --body-file informe-estados.txt
+            done
+          else
+            gh issue create --title "Estados de la web desincronizados" \
+              --label estados --body-file informe-estados.txt
+          fi
+
+      - name: Cerrar el aviso si vuelve a estar al día
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          abiertos=$(gh issue list --label estados --state open --json number --jq '.[].number')
+          for numero in $abiertos; do
+            gh issue comment "$numero" --body "La comprobación vuelve a pasar: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            gh issue close "$numero"
+          done
