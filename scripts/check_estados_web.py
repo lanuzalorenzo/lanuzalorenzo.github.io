@@ -4,8 +4,11 @@
 Cada página publica una selección de filas de la matriz de capacidades del
 repositorio que describe la aplicación. Este script descarga esa matriz,
 empareja cada fila de la página con su fila de la matriz y compara el estado.
-Contrasta también los recuentos de pruebas y la fecha de la última comprobación
-que declara la fuente con la que la página deja en su marca `<!-- estados: ... -->`.
+Comprueba además que la clase `status-*` de la insignia corresponda a su
+etiqueta, que las filas sin fila propia en la matriz no cambien de estado, los
+recuentos de pruebas, el contador de grupos y controles y la fecha de la última
+comprobación que declara la fuente con la que la página deja en su marca
+`<!-- estados: ... -->`.
 
 Sin red no sirve: es una comprobación programada, no forma parte de `build.py`.
 Cada fuente es `docs/capacidades.md` del repositorio que describe la aplicación
@@ -86,7 +89,10 @@ API_FILAS = {
     "CORS restrictivo: sin allowlist se deniega el origen": "CORS con denegación por defecto",
     "Rate limiting de 120 peticiones por minuto y por IP": "Rate limit global de 120 req/min por IP",
     "Cuerpo de petición limitado a 16 KB en escrituras": "Límite de cuerpo de 16 KB",
-    "Problem Details y cabeceras de seguridad": "Cabeceras de seguridad y política de contenido restrictiva",
+    "Problem Details y cabeceras de seguridad": (
+        "Contrato de error único",
+        "Cabeceras de seguridad y política de contenido restrictiva",
+    ),
     "7 pruebas de arquitectura: regla de dependencias entre capas": "Arquitectura por capas con dependencias en una sola dirección",
     "Persistencia transaccional en SQLite, importes en céntimos": "Persistencia transaccional sobre SQLite",
     "Outbox transaccional con reintentos y dead-letter": "Outbox transaccional",
@@ -121,6 +127,11 @@ PAGINAS = {
             "99 pruebas .NET y 41 comprobaciones de interfaz",
             "Renovación de MSAL bajo la CSP",
         ],
+        # Filas sin fila propia en la matriz: su estado se fija aquí y no debe moverse.
+        "esperadas": {
+            "99 pruebas .NET y 41 comprobaciones de interfaz": "Validado",
+            "Renovación de MSAL bajo la CSP": "Pendiente",
+        },
         "textos": ["renovación de MSAL bajo"],
         "fecha": "es",
         "pruebas": r"(\d+) pruebas \.NET y (\d+) comprobaciones de interfaz",
@@ -133,6 +144,11 @@ PAGINAS = {
             "Scopes y roles granulares de Entra ID",
             "Alta disponibilidad y copias de seguridad",
         ],
+        # Filas sin fila propia en la matriz: su estado se fija aquí y no debe moverse.
+        "esperadas": {
+            "Scopes y roles granulares de Entra ID": "Pendiente",
+            "Alta disponibilidad y copias de seguridad": "Pendiente",
+        },
         "textos": [],
         "fecha": "iso",
         "proyectos": API_PROYECTOS,
@@ -141,12 +157,24 @@ PAGINAS = {
 }
 
 FILA_PAGINA = re.compile(
-    r'<span class="spec-name">(.*?)</span>.*?<span class="module-status [^"]*">([^<]+)</span>',
+    r'<span class="spec-name">(.*?)</span>.*?<span class="module-status (status-[a-z]+)">([^<]+)</span>',
     re.S,
 )
 ETIQUETA = re.compile(r"<[^>]+>")
 MARCA_FECHA = re.compile(r"<!-- estados: (\d{4}-\d{2}-\d{2}) -->")
 ESTADO = re.compile(r"\b(" + "|".join(ESTADOS) + r")\b")
+# Etiquetas de presentación que no coinciden literalmente con el estado (DESIGN.md §Estados).
+EQUIVALENCIAS = {
+    "fuera de alcance": "Pendiente",
+    "diseño · runbook listo": "Runbook preparado",
+}
+# Clase con la que se pinta cada estado.
+CLASES = {
+    "status-validated": ("Validado",),
+    "status-partial": ("Parcial",),
+    "status-design": ("Diseño", "Runbook preparado"),
+    "status-pending": ("Pendiente",),
+}
 
 
 def leer_fuente(cfg: dict) -> str:
@@ -169,19 +197,23 @@ def filas_matriz(markdown: str) -> list[tuple[str, str]]:
     return filas
 
 
-def filas_pagina(html: str) -> list[tuple[str, str]]:
+def filas_pagina(html: str) -> list[tuple[str, str, str]]:
     return [
-        (ETIQUETA.sub("", nombre).strip(), insignia.strip())
-        for nombre, insignia in FILA_PAGINA.findall(html)
+        (ETIQUETA.sub("", nombre).strip(), clase, insignia.strip())
+        for nombre, clase, insignia in FILA_PAGINA.findall(html)
     ]
 
 
 def estado(texto: str) -> str | None:
-    # La etiqueta de presentación «Diseño · runbook listo» equivale a «Runbook preparado».
-    if "runbook listo" in texto.lower():
-        return "Runbook preparado"
-    encontrados = [(texto.find(e), e) for e in ESTADOS if e in texto]
-    return min(encontrados)[1] if encontrados else None
+    limpio = texto.strip()
+    if limpio.lower() in EQUIVALENCIAS:
+        return EQUIVALENCIAS[limpio.lower()]
+    encontrados = [(m.start(), m.group(1)) for m in ESTADO.finditer(limpio)]
+    return encontrados[0][1] if encontrados else None
+
+
+def claves(valor) -> tuple[str, ...]:
+    return tuple(valor) if isinstance(valor, (list, tuple)) else (valor,)
 
 
 def fecha_fuente(cfg: dict, markdown: str) -> date | None:
@@ -236,37 +268,62 @@ def comprobar(nombre: str, cfg: dict) -> list[str]:
             print(f"  ok    {grupos} grupos y {len(pagina)} controles")
 
     # Estado fila a fila.
-    conocidas = set(cfg["filas"]) | set(cfg.get("proyectos", {})) | set(cfg.get("sin_fila", []))
-    for fila, insignia in pagina:
+    conocidas = (
+        set(cfg["filas"])
+        | set(cfg.get("proyectos", {}))
+        | set(cfg.get("sin_fila", []))
+        | set(cfg.get("esperadas", {}))
+    )
+    esperadas = cfg.get("esperadas", {})
+    vistas = {}
+    for fila, clase, insignia in pagina:
+        vistas[fila] = insignia
+        en_pagina = estado(insignia)
+        if en_pagina is None:
+            fallos.append(f"{nombre}: «{fila}» muestra «{insignia}», que no es un estado de la lista")
+        elif clase not in CLASES:
+            fallos.append(f"{nombre}: «{fila}» usa la clase «{clase}», que no es una de las declaradas")
+        elif en_pagina not in CLASES[clase]:
+            fallos.append(
+                f"{nombre}: «{fila}» dice «{insignia}» con la clase «{clase}», que no le corresponde"
+            )
+
         clave = cfg["filas"].get(fila)
         if clave is None:
             continue
-        candidatas = [estado_celda for celda, estado_celda in matriz if clave in celda]
-        if not candidatas:
-            fallos.append(f"{nombre}: «{fila}» apunta a «{clave}», que ya no está en la matriz")
-            continue
-        if len(candidatas) > 1:
-            fallos.append(f"{nombre}: «{clave}» coincide con {len(candidatas)} filas de la matriz")
-            continue
-        en_fuente = estado(candidatas[0])
-        en_pagina = estado(insignia)
-        if en_fuente is None:
-            fallos.append(f"{nombre}: la fila «{clave}» de la matriz no declara estado")
-        elif en_pagina is None:
-            fallos.append(f"{nombre}: «{fila}» muestra «{insignia}», que no es un estado de la lista")
-        elif en_fuente != en_pagina:
+        for una in claves(clave):
+            candidatas = [estado_celda for celda, estado_celda in matriz if una in celda]
+            if not candidatas:
+                fallos.append(f"{nombre}: «{fila}» apunta a «{una}», que ya no está en la matriz")
+                continue
+            if len(candidatas) > 1:
+                fallos.append(f"{nombre}: «{una}» coincide con {len(candidatas)} filas de la matriz")
+                continue
+            en_fuente = estado(candidatas[0])
+            if en_fuente is None:
+                fallos.append(f"{nombre}: la fila «{una}» de la matriz no declara estado")
+            elif en_pagina is not None and en_fuente != en_pagina:
+                mensaje = (
+                    f"{nombre}: «{fila}» muestra «{insignia}» y la fuente dice «{en_fuente}»"
+                )
+                if mensaje not in fallos:
+                    fallos.append(mensaje)
+
+    # Filas que la página fija sin fila propia en la matriz: el estado no debe moverse.
+    for fila, esperado in esperadas.items():
+        en_pagina = estado(vistas.get(fila, ""))
+        if en_pagina != esperado:
             fallos.append(
-                f"{nombre}: «{fila}» muestra «{insignia}» y la fuente dice «{en_fuente}»"
+                f"{nombre}: «{fila}» está en «{vistas.get(fila)}» y el script espera «{esperado}»"
             )
 
     # Filas nuevas en la página que nadie ha emparejado.
-    vistas = {fila for fila, _ in pagina}
-    for fila, _ in pagina:
+    for fila, _, _ in pagina:
         if fila not in conocidas:
             fallos.append(f"{nombre}: «{fila}» no está en la tabla de correspondencias del script")
 
     # Correspondencias huérfanas: una fila que la página ya no publica con ese nombre.
-    for grupo in ("filas", "proyectos", "sin_fila"):
+    for grupo in ("filas", "proyectos", "sin_fila", "esperadas"):
         for fila in cfg.get(grupo, ()):
             if fila not in vistas:
                 fallos.append(f"{nombre}: la correspondencia «{fila}» no existe en la página")
