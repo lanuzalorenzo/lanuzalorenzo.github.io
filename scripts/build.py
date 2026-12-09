@@ -66,15 +66,25 @@ JSON_LD = """    <script type="application/ld+json">
       ]
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Lorenzo Lanuza — Web personal",
+      "url": "https://lanuzalorenzo.github.io/",
+      "description": "Web personal: arquitectura de software, Cloud Security y DevSecOps, con el estado y la evidencia de cada control.",
+      "inLanguage": "es"
+    }
+    </script>
 """
 
 PAGES = [
     {
         "file": "index.html",
         "title": "Lorenzo Lanuza — Senior Software Engineer &amp; Architect · .NET &amp; Azure",
-        "description": "Lorenzo Lanuza Arellano: ingeniero de software senior en .NET y Azure con seguridad aplicada. DevSecOps, AppSec y Cloud Security.",
+        "description": "Ingeniero de software senior (.NET y Azure) que construye con seguridad aplicada. DevSecOps, AppSec y Cloud Security.",
         "og_title": "Lorenzo Lanuza — Senior Software Engineer &amp; Architect · .NET &amp; Azure",
-        "og_description": "Ingeniero de software senior en .NET y Azure. Aplico la seguridad dentro del desarrollo: identidad, AppSec y pipeline con gates.",
+        "og_description": "Ingeniero de software senior (.NET y Azure) que construye con seguridad aplicada. Portfolio de seguridad con el estado y la evidencia de cada control.",
         "og_type": "profile",
         "canonical": f"{SITE}/",
         "head_extra": JSON_LD,
@@ -82,9 +92,9 @@ PAGES = [
     {
         "file": "portfolio.html",
         "title": "Portfolio de seguridad — Lorenzo Lanuza",
-        "description": "Doce módulos de seguridad agrupados por capa del modelo Defense-in-Depth, con el estado y la evidencia de cada uno.",
+        "description": "Doce módulos de Cloud Security sobre dos cargas con papeles distintos, con el estado de cada control y su evidencia.",
         "og_title": "Portfolio de seguridad — Lorenzo Lanuza",
-        "og_description": "Doce módulos de seguridad agrupados por capa del modelo Defense-in-Depth, con el estado real y la evidencia de cada uno.",
+        "og_description": "Doce módulos de Cloud Security sobre dos cargas con papeles distintos, con el estado de cada control y su evidencia.",
         "og_type": "website",
         "canonical": f"{SITE}/portfolio.html",
         "head_extra": "",
@@ -92,9 +102,9 @@ PAGES = [
     {
         "file": "comicteca.html",
         "title": "Comicteca — Lorenzo Lanuza",
-        "description": "Comicteca, la aplicación principal del portfolio: una web Blazor WebAssembly y una API .NET 10 con los controles compartidos ya probados en el banco de pruebas.",
+        "description": "Aplicación principal del portfolio: colección de cómics con Blazor WASM y API .NET 10, 135 pruebas y modelo de amenaza STRIDE.",
         "og_title": "Comicteca — Lorenzo Lanuza",
-        "og_description": "Comicteca, la aplicación principal del portfolio: una web Blazor WebAssembly y una API .NET 10 con los controles compartidos ya probados en el banco de pruebas.",
+        "og_description": "Aplicación principal del portfolio: colección de cómics con Blazor WASM y API .NET 10, 135 pruebas y modelo de amenaza STRIDE.",
         "og_type": "website",
         "canonical": f"{SITE}/comicteca.html",
         "head_extra": "",
@@ -102,9 +112,9 @@ PAGES = [
     {
         "file": "api.html",
         "title": "EcommerceApi — Lorenzo Lanuza",
-        "description": "El estado real de 28 controles y límites de EcommerceApi, la API .NET 10 que sirve de banco de pruebas al portfolio, con enlace a su evidencia.",
+        "description": "Banco de pruebas del portfolio: API .NET 10 con OAuth 2.0 y Entra ID, aislamiento BOLA, 94 pruebas, SAST/SCA/IaC y SBOM atestado con cosign.",
         "og_title": "EcommerceApi — Lorenzo Lanuza",
-        "og_description": "El estado real de 28 controles y límites de la API .NET 10 que sirve de banco de pruebas al portfolio, con enlace a su evidencia.",
+        "og_description": "Banco de pruebas del portfolio: API .NET 10 con OAuth 2.0 y Entra ID, aislamiento BOLA, 94 pruebas, SAST/SCA/IaC y SBOM atestado con cosign.",
         "og_type": "website",
         "canonical": f"{SITE}/api.html",
         "head_extra": "",
@@ -112,9 +122,9 @@ PAGES = [
     {
         "file": "eventos.html",
         "title": "eventos-api — Lorenzo Lanuza",
-        "description": "El estado real de 16 controles de eventos-api, el servicio de eventos .NET 10 y PostgreSQL 18 que sirve de laboratorio asíncrono al portfolio, con enlace a su evidencia.",
+        "description": "Servicio .NET 10 de entrega de eventos sobre PostgreSQL: sobre opaco, lease de 300 s, ack con hash e idempotencia.",
         "og_title": "eventos-api — Lorenzo Lanuza",
-        "og_description": "El estado real de 16 controles de eventos-api, el servicio de eventos .NET 10 y PostgreSQL 18 que sirve de laboratorio asíncrono al portfolio, con enlace a su evidencia.",
+        "og_description": "Servicio .NET 10 de entrega de eventos sobre PostgreSQL: sobre opaco, lease de 300 s, ack con hash e idempotencia.",
         "og_type": "website",
         "canonical": f"{SITE}/eventos.html",
         "head_extra": "",
@@ -122,9 +132,9 @@ PAGES = [
     {
         "file": "ia.html",
         "title": "IA aplicada — Lorenzo Lanuza",
-        "description": "Guías, experimentos y un montaje en uso de IA aplicada al desarrollo: montar el entorno, trabajar con agentes, decidir qué sale de la red y medir lo que se afirma.",
+        "description": "IA local con Ollama: guías, experimentos medidos y criterios sobre qué sale de la red.",
         "og_title": "IA aplicada — Lorenzo Lanuza",
-        "og_description": "Guías, experimentos y un montaje en uso de IA aplicada: montar el entorno, trabajar con agentes, decidir qué sale de la red y medir lo que se afirma.",
+        "og_description": "IA local con Ollama: guías, experimentos medidos y criterios sobre qué sale de la red.",
         "og_type": "website",
         "canonical": f"{SITE}/ia.html",
         "head_extra": "",
