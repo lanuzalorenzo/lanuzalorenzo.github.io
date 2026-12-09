@@ -9,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -43,6 +41,11 @@ jobs:
     name: Publicar
     needs: verify
     if: github.event_name == 'push'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -57,9 +60,43 @@ jobs:
           mkdir -p _site
           cp -R index.html portfolio.html comicteca.html api.html eventos.html ia.html styles.css app.js robots.txt sitemap.xml favicon.svg favicon.png assets .nojekyll _site/
       - name: Upload site
+        id: upload
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+      - name: Esperar el artefacto
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          # El servicio de artefactos tarda unos segundos en exponer el recién subido;
+          # deploy-pages lo consulta de inmediato y, mientras no lo ve, falla con
+          # «No artifacts named github-pages». Sondeamos el id concreto que acaba de
+          # devolver la subida, así un artefacto viejo de otro intento no cuenta.
+          if [ -z "${ARTIFACT_ID}" ]; then
+            echo "la subida no devolvió artifact_id" >&2
+            exit 1
+          fi
+          for intento in $(seq 1 12); do
+            respuesta=$(gh api --include "repos/${{ github.repository }}/actions/artifacts/${ARTIFACT_ID}" 2>/dev/null || true)
+            codigo=$(printf '%s\n' "${respuesta}" | head -n1 | awk '{print $2}')
+            case "${codigo}" in
+              200)
+                echo "artefacto ${ARTIFACT_ID} disponible"
+                exit 0
+                ;;
+              404|410|"")
+                echo "intento ${intento}: el artefacto ${ARTIFACT_ID} aún no aparece"
+                sleep 10
+                ;;
+              *)
+                echo "la API devolvió ${codigo} al consultar el artefacto ${ARTIFACT_ID}" >&2
+                exit 1
+                ;;
+            esac
+          done
+          echo "el artefacto ${ARTIFACT_ID} no aparece tras 120 s" >&2
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
