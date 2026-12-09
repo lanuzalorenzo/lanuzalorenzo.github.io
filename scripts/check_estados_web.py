@@ -124,17 +124,20 @@ PAGINAS = {
         "env": "COMICTECA_DOC",
         "filas": COMICTECA_FILAS,
         "sin_fila": [
-            "99 pruebas .NET y 41 comprobaciones de interfaz",
+            "135 pruebas .NET correctas en la solución",
             "Renovación de MSAL bajo la CSP",
         ],
         # Filas sin fila propia en la matriz: su estado se fija aquí y no debe moverse.
         "esperadas": {
-            "99 pruebas .NET y 41 comprobaciones de interfaz": "Validado",
+            "135 pruebas .NET correctas en la solución": "Validado",
             "Renovación de MSAL bajo la CSP": "Pendiente",
         },
         "textos": ["renovación de MSAL bajo"],
         "fecha": "es",
-        "pruebas": r"(\d+) pruebas \.NET y (\d+) comprobaciones de interfaz",
+        "pruebas": r"(\d+) pruebas \.NET correctas",
+        # El recuento vive en pruebas.md, no en la matriz de capacidades.
+        "pruebas_url": "https://raw.githubusercontent.com/lanuzalorenzo/comicteca/main/docs/pruebas.md",
+        "pruebas_env": "COMICTECA_PRUEBAS_DOC",
     },
     "api.html": {
         "url": "https://raw.githubusercontent.com/lanuzalorenzo/lab-api-local-azure/main/docs/capacidades.md",
@@ -152,7 +155,7 @@ PAGINAS = {
         "textos": [],
         "fecha": "iso",
         "proyectos": API_PROYECTOS,
-        "total": r"(\d+) pruebas que se ejecutan en CI",
+        "total": r"(\d+) pruebas, SAST/SCA/IaC",
     },
 }
 
@@ -218,7 +221,7 @@ def claves(valor) -> tuple[str, ...]:
 
 def fecha_fuente(cfg: dict, markdown: str) -> date | None:
     if cfg["fecha"] == "es":
-        m = re.search(r"La última comprobación es del (\d{1,2}) de (\w+) de (\d{4})", markdown)
+        m = re.search(r"La última comprobación(?: en local)? es del (\d{1,2}) de (\w+) de (\d{4})", markdown)
         if m and m.group(2) in MESES:
             return date(int(m.group(3)), MESES[m.group(2)], int(m.group(1)))
         return None
@@ -332,7 +335,12 @@ def comprobar(nombre: str, cfg: dict) -> list[str]:
     if "pruebas" in cfg:
         patron = re.compile(cfg["pruebas"])
         en_pagina = patron.search(html)
-        en_fuente = patron.search(markdown)
+        fuente_pruebas = (
+            leer_fuente({"url": cfg["pruebas_url"], "env": cfg.get("pruebas_env", "")})
+            if cfg.get("pruebas_url")
+            else markdown
+        )
+        en_fuente = patron.search(fuente_pruebas)
         if not en_pagina:
             fallos.append(f"{nombre}: no encuentro el recuento de pruebas en la página")
         elif not en_fuente:
