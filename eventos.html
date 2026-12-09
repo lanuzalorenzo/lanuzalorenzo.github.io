@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#07131e">
-    <meta name="description" content="El estado real de 16 controles de eventos-api, el servicio de eventos .NET 10 y PostgreSQL 18 que sirve de laboratorio asíncrono al portfolio, con enlace a su evidencia.">
+    <meta name="description" content="Servicio .NET 10 de entrega de eventos sobre PostgreSQL: sobre opaco, lease de 300 s, ack con hash e idempotencia.">
     <title>eventos-api — Lorenzo Lanuza</title>
     <link rel="canonical" href="https://lanuzalorenzo.github.io/eventos.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:title" content="eventos-api — Lorenzo Lanuza">
-    <meta property="og:description" content="El estado real de 16 controles de eventos-api, el servicio de eventos .NET 10 y PostgreSQL 18 que sirve de laboratorio asíncrono al portfolio, con enlace a su evidencia.">
+    <meta property="og:description" content="Servicio .NET 10 de entrega de eventos sobre PostgreSQL: sobre opaco, lease de 300 s, ack con hash e idempotencia.">
     <meta property="og:url" content="https://lanuzalorenzo.github.io/eventos.html">
     <meta property="og:image" content="https://lanuzalorenzo.github.io/assets/social/og-image.jpg?v=20261105b">
     <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="Lorenzo Lanuza — Senior Software Engineer &amp; Architect, .NET y Cloud Security">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="eventos-api — Lorenzo Lanuza">
-    <meta name="twitter:description" content="El estado real de 16 controles de eventos-api, el servicio de eventos .NET 10 y PostgreSQL 18 que sirve de laboratorio asíncrono al portfolio, con enlace a su evidencia.">
+    <meta name="twitter:description" content="Servicio .NET 10 de entrega de eventos sobre PostgreSQL: sobre opaco, lease de 300 s, ack con hash e idempotencia.">
     <meta name="twitter:url" content="https://lanuzalorenzo.github.io/eventos.html">
     <meta name="twitter:image" content="https://lanuzalorenzo.github.io/assets/social/og-image.jpg?v=20261105b">
     <meta name="twitter:image:alt" content="Lorenzo Lanuza — Senior Software Engineer &amp; Architect, .NET y Cloud Security">
@@ -65,7 +65,7 @@
           <div class="section-heading">
             <p class="eyebrow">El laboratorio asíncrono</p>
             <h1 id="workload-title">eventos-api, control a control.</h1>
-            <p class="portfolio-intro">eventos-api es el laboratorio asíncrono <a class="portfolio-workload" href="portfolio.html">del portfolio</a>: un servicio de eventos en .NET 10 que guarda un sobre opaco y lo entrega con un lease de 300 s, sin conocer el dominio que transporta. El productor publica, el consumidor reclama y confirma con el hash del commit o rechaza con un motivo; la idempotencia y el bloqueo de fila viven en PostgreSQL 18, y el fencing por entrega, en la capa de dominio. El contrato está en OpenAPI y JSON Schema, con cinco <a class="portfolio-workload" href="https://github.com/lanuzalorenzo/eventos-api/tree/main/docs/adr" target="_blank" rel="noreferrer">ADR <span aria-hidden="true">↗</span></a> que documentan las decisiones. Lo que sigue es el estado real de los 16 controles de su línea base, con enlace a la evidencia: lo que falta también aparece.</p>
+            <p class="portfolio-intro">Servicio .NET 10 de entrega de eventos sobre PostgreSQL: sobre opaco, lease de 300 s, ack con hash e idempotencia. eventos-api es el laboratorio asíncrono <a class="portfolio-workload" href="portfolio.html">del portfolio</a>: entrega el sobre sin conocer el dominio que transporta. El productor publica, el consumidor reclama y confirma con el hash del commit o rechaza con un motivo; la idempotencia y el bloqueo de fila viven en PostgreSQL 18, y el fencing por entrega, en la capa de dominio. El contrato está en OpenAPI y JSON Schema, con cinco <a class="portfolio-workload" href="https://github.com/lanuzalorenzo/eventos-api/tree/main/docs/adr" target="_blank" rel="noreferrer">ADR <span aria-hidden="true">↗</span></a> que documentan las decisiones. Lo que sigue es el estado real de los 16 controles de su línea base, con enlace a la evidencia: lo que falta también aparece.</p>
           </div>
 
           <div class="project-visual page-diagram">
