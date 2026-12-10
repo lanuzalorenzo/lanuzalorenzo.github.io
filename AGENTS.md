@@ -12,8 +12,8 @@ Sitio estático publicado con GitHub Pages. Presenta el perfil profesional compl
 
 ## Convenciones visuales
 
-- La paleta son las variables de `:root` en `styles.css`; fuera de la web los valores se escriben a mano.
-- `identidad/` es la capa de marca que consumen las demás webs: tokens, cabecera, pie, nav, botones e insignias. Se genera desde `styles.css` con `identidad/extraer.py` y no se edita a mano; el consumo está en `identidad/LEEME.md` y su mantenimiento —extracción, verificación y ejemplo— en `identidad/MANTENIMIENTO.md`. Al cambiar la capa: sube `VERSION`, regenera, publica la etiqueta `identidad-vX` y actualiza todos los consumidores en el mismo lote. No se publica: `pages.yml` no la copia.
+- La paleta son las variables de `:root` de la capa de identidad (`_identidad/identidad.css`), fijada en `core`; fuera de la web los valores se escriben a mano.
+- La capa de marca —tokens, cabecera, pie, nav, botones e insignias— vive en [`core/identidad`](https://github.com/lanuzalorenzo/core/tree/main/identidad) y no en este repositorio. `identidad.version` fija su etiqueta `X.Y.Z`; `_identidad/` se descarga con la acción compartida o con `scripts/identidad.sh` y está ignorado en Git. No se edita a mano ni se copia: un cambio de la capa se hace en `core`, se etiqueta y se sube la versión aquí.
 - Las carpetas `assets/marca/`, `assets/iconos/` y `assets/social/` documentan sus piezas en su `README.md`.
 - Nada de dependencias externas para iconos ni diagramas: SVG en línea o archivos del propio repositorio.
 - Conserva el diseño adaptable, la accesibilidad, la navegación por teclado y el soporte para movimiento reducido.
@@ -21,8 +21,8 @@ Sitio estático publicado con GitHub Pages. Presenta el perfil profesional compl
 ## Convenciones técnicas
 
 - Sitio estático compatible con GitHub Pages.
-- El workflow `.github/workflows/pages.yml` publica solo archivos públicos: `index.html`, `portfolio.html`, `comicteca.html`, `api.html`, `eventos.html`, `ia.html`, `styles.css`, `app.js`, `assets`, faviconos, `.nojekyll`, `robots.txt` y `sitemap.xml`. Si añades un archivo público, inclúyelo en el paso de copia.
-- El HTML de la raíz se genera con `python3 scripts/build.py` desde `src/pages/`, con el esqueleto de `identidad/shell.py` y `identidad/plantilla.tpl`; no se edita a mano. El trabajo `verify` lo comprueba con `--check`.
+- El workflow `.github/workflows/pages.yml` llama al workflow reutilizable `sitio-estatico.yml` de `core`: escanea secretos, descarga la identidad en `_identidad/`, ejecuta `python3 scripts/build.py --check`, comprueba enlaces y publica. La lista de lo publicado está en `scripts/preparar-sitio.sh`: las páginas generadas, `styles.css`, `app.js`, `assets`, faviconos, `.nojekyll`, `robots.txt`, `sitemap.xml` y `_identidad/`. Si añades un archivo público, inclúyelo en el paso de copia.
+- El HTML de la raíz se genera con `python3 scripts/build.py` desde `src/pages/`, con el shell y la plantilla de `_identidad/`; no se edita a mano. El trabajo `sitio` lo comprueba con `--check`.
 - `.github/CODEOWNERS` apunta a `@lanuzalorenzo`; `main` exige PR, el check de verificación y rama actualizada; solo el propietario fusiona, salvo las PRs de Dependabot de parche y minor, que fusiona el flujo automático si pasan los checks.
 - Al cambiar contenido, actualiza `lastmod` en `sitemap.xml`.
 
@@ -33,9 +33,9 @@ python3 scripts/build.py --check
 gitleaks detect --source . --redact --verbose --exit-code 2
 ```
 
-Son los checks locales de `verify`: HTML generado al día, capa de identidad al día y secretos sobre el historial completo. Los enlaces y anclas los comprueba la acción compartida de [`core`](https://github.com/lanuzalorenzo/core) desde el mismo workflow. El despliegue solo ocurre tras ese trabajo.
+Son los checks locales de `sitio`: HTML generado al día y secretos sobre el historial completo. Antes de construir, `_identidad/` debe existir: `bash scripts/identidad.sh` lo descarga y comprueba sus huellas con la versión de `identidad.version`; en CI lo hace la acción compartida. Los enlaces y anclas los comprueba la acción compartida de [`core`](https://github.com/lanuzalorenzo/core) desde el mismo workflow. El despliegue solo ocurre tras ese trabajo.
 
-Los estados de `comicteca.html` y `api.html` se contrastan con las dos matrices de capacidades con `python3 scripts/check_estados_web.py`, que necesita red y por eso no entra en `verify`. El workflow `estados.yml` lo ejecuta a diario y abre o actualiza un issue con las diferencias, que se cierra solo cuando la comprobación vuelve a pasar. La fecha de la última revisión de cada página vive en su marca `<!-- estados: AAAA-MM-DD -->`; el script falla si la fuente se comprobó después.
+Los estados de `comicteca.html` y `api.html` se contrastan con las dos matrices de capacidades con `python3 scripts/check_estados_web.py`, que necesita red y por eso no entra en `sitio`. El workflow `estados.yml` lo ejecuta a diario y abre o actualiza un issue con las diferencias, que se cierra solo cuando la comprobación vuelve a pasar. La fecha de la última revisión de cada página vive en su marca `<!-- estados: AAAA-MM-DD -->`; el script falla si la fuente se comprobó después.
 
 ## Commits
 

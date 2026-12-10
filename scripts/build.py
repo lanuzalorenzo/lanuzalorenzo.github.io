@@ -4,28 +4,82 @@
     python3 scripts/build.py          # escribe los HTML en la raíz del repo
     python3 scripts/build.py --check  # falla si lo versionado no coincide
 
-Solo biblioteca estándar. La cabecera, el pie y el documento salen de
-`identidad/plantilla.tpl`; aquí solo se aportan los datos y el contenido de
+Solo biblioteca estándar. La cabecera, el pie y el documento salen de la capa
+de identidad de `core`, descargada en `_identidad/` con la versión de
+`identidad.version`; aquí solo se aportan los datos, la nav y el contenido de
 `src/pages/`. Los HTML de la raíz son artefactos: se generan, no se editan a
-mano, y el trabajo `verify` comprueba que están al día.
+mano, y el trabajo `sitio` comprueba que están al día.
 """
 
 from __future__ import annotations
 
-import subprocess
+import hashlib
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://lanuzalorenzo.github.io"
-VERSION_CSS = "20261128a"
-VERSION_JS = "20261126a"
+VERSION_CSS = "20261210a"
+VERSION_JS = "20261210a"
 OG_IMAGE = f"{SITE}/assets/social/og-image.jpg?v=20261105b"
 OG_IMAGE_ALT = "Lorenzo Lanuza — Senior Software Engineer &amp; Architect, .NET y Cloud Security"
 
-sys.path.insert(0, str(ROOT / "identidad"))
-from shell import Sitio  # noqa: E402
+# La capa entra antes que la hoja del sitio: sus tokens y la estructura de la
+# cabecera y el pie; después, lo propio de esta web.
+ESTILOS = ["_identidad/identidad.css", "styles.css"]
+
+# La nav es de esta web: el paquete de identidad no lleva una lista fija.
+NAV = [
+    {"grupo": "Proyectos, laboratorios y biblioteca"},
+    (f"{SITE}/portfolio.html", "Portfolio de seguridad"),
+    (f"{SITE}/comicteca.html", "Comicteca"),
+    (f"{SITE}/api.html", "EcommerceApi"),
+    (f"{SITE}/eventos.html", "eventos-api"),
+    (f"{SITE}/ia.html", "IA aplicada"),
+    (f"{SITE}/biblioteca-tecnica/", "Biblioteca"),
+    {"grupo": "Contacto"},
+    (f"{SITE}/#contacto", "Contacto"),
+]
+
+sys.path.insert(0, str(ROOT / "_identidad"))
+def verificar_capa() -> None:
+    """La capa descargada cuadra con su manifiesto: mismo contrato que la acción."""
+    paquete = ROOT / "_identidad"
+    sumas = paquete / "SHA256SUMS"
+    if not sumas.is_file():
+        raise SystemExit(
+            "falta _identidad/SHA256SUMS: ejecuta `bash scripts/identidad.sh`"
+        )
+    fijada = (ROOT / "identidad.version").read_text(encoding="utf-8").strip()
+    instalada = (paquete / "VERSION").read_text(encoding="utf-8").strip()
+    if instalada != fijada:
+        raise SystemExit(
+            f"la capa es {instalada} y identidad.version fija {fijada}: "
+            "ejecuta `bash scripts/identidad.sh`"
+        )
+    for linea in sumas.read_text(encoding="utf-8").splitlines():
+        if not linea.strip():
+            continue
+        partes = linea.split(maxsplit=1)
+        if len(partes) != 2:
+            raise SystemExit(f"línea inválida en SHA256SUMS: {linea!r}")
+        esperado, nombre = partes
+        ruta = paquete / nombre.strip()
+        if not ruta.is_file() or hashlib.sha256(ruta.read_bytes()).hexdigest() != esperado:
+            raise SystemExit(
+                f"la capa de identidad no cuadra en {nombre.strip()}: "
+                "ejecuta `bash scripts/identidad.sh`"
+            )
+
+
+verificar_capa()
+try:
+    from shell import Sitio  # noqa: E402
+except ModuleNotFoundError:
+    raise SystemExit(
+        "falta _identidad/: ejecuta `bash scripts/identidad.sh` antes de construir"
+    ) from None
 
 # Lo que no viaja en los campos de `pagina()`: favicons, sitemap y autoría.
 HEAD_COMUN = """    <script>if (location.hash) document.documentElement.classList.add("landing-hash");</script>
@@ -147,8 +201,9 @@ def render_page(page: dict) -> str:
     home = page["file"] == "index.html"
     sitio = Sitio(
         perfil="publica",
-        estilos=["styles.css"],
+        estilos=ESTILOS,
         version=VERSION_CSS,
+        nota="© 2026 Lorenzo Lanuza",
     )
     return sitio.pagina(
         titulo=page["title"],
@@ -160,10 +215,11 @@ def render_page(page: dict) -> str:
         imagen=OG_IMAGE,
         imagen_alt=OG_IMAGE_ALT,
         actual=page["file"],
+        nav=NAV,
+        inicio="/",
         contenido=content,
         arriba="#inicio" if home else "#contenido",
         marca_svg="assets/marca/marca-tile.svg",
-        menu_js="",
         head_extra=HEAD_COMUN + ("\n" + page["head_extra"].rstrip("\n") if page["head_extra"] else ""),
         scripts=SCRIPTS,
     )
@@ -186,14 +242,9 @@ def main(argv: list[str]) -> int:
             target.write_text(rendered, encoding="utf-8")
 
     if check:
-        identidad = subprocess.run([sys.executable, str(ROOT / "identidad" / "verificar.py")])
-        ejemplo = subprocess.run(
-            [sys.executable, str(ROOT / "identidad" / "ejemplo" / "build.py"), "--check"]
-        )
         if stale:
             print("HTML generado desactualizado: " + ", ".join(stale))
             print("Ejecuta `python3 scripts/build.py` y commitea el resultado.")
-        if identidad.returncode != 0 or ejemplo.returncode != 0 or stale:
             return 1
         print(f"OK: {len(PAGES)} páginas generadas y al día")
         return 0
