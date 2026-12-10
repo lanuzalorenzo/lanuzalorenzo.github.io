@@ -1,8 +1,5 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const siteNav = document.querySelector(".site-nav");
 const navLinks = [...document.querySelectorAll('.page-index a[href^="#"]')];
 const expandButtons = [...document.querySelectorAll("[data-expand-all]")];
-const menuToggleLabel = menuToggle?.querySelector(".sr-only");
 
 // Las anclas antiguas de la portada viven ahora en páginas propias. Se conserva
 // el fragmento para que un enlace a un grupo concreto caiga en su sitio.
@@ -28,51 +25,6 @@ if (landingRoot.classList.contains("landing-hash")) {
   if (document.readyState === "complete") releaseLanding();
   else window.addEventListener("load", releaseLanding, { once: true });
 }
-
-function setMenuOpen(isOpen) {
-  menuToggle?.setAttribute("aria-expanded", String(isOpen));
-  siteNav?.classList.toggle("is-open", isOpen);
-  document.documentElement.classList.toggle("menu-open", isOpen);
-  if (menuToggleLabel) menuToggleLabel.textContent = isOpen ? "Cerrar menú" : "Abrir menú";
-}
-
-menuToggle?.addEventListener("click", () => {
-  setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
-});
-
-function closeMenu() {
-  setMenuOpen(false);
-}
-
-window.matchMedia("(min-width: 851px)").addEventListener("change", (event) => {
-  if (event.matches) closeMenu();
-});
-
-siteNav?.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    const wasOpen = siteNav.classList.contains("is-open");
-    closeMenu();
-    if (!wasOpen) return;
-    const id = link.hash.slice(1);
-    const target = id ? document.getElementById(id) : null;
-    if (!target) return;
-    target.setAttribute("tabindex", "-1");
-    target.focus({ preventScroll: true });
-  });
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && siteNav?.classList.contains("is-open")) {
-    closeMenu();
-    menuToggle?.focus();
-  }
-});
-
-document.addEventListener("click", (event) => {
-  if (!siteNav?.classList.contains("is-open")) return;
-  if (siteNav.contains(event.target) || menuToggle?.contains(event.target)) return;
-  closeMenu();
-});
 
 function setActiveSection(id) {
   navLinks.forEach((link) => {
