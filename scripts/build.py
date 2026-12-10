@@ -82,9 +82,9 @@ PAGES = [
     {
         "file": "index.html",
         "title": "Lorenzo Lanuza — Senior Software Engineer &amp; Architect · .NET &amp; Azure",
-        "description": "Ingeniero de software senior (.NET y Azure) que construye con seguridad aplicada. DevSecOps, AppSec y Cloud Security.",
+        "description": "Ingeniero de software senior y arquitecto (.NET y Azure) que construye con seguridad aplicada. DevSecOps, AppSec y Cloud Security.",
         "og_title": "Lorenzo Lanuza — Senior Software Engineer &amp; Architect · .NET &amp; Azure",
-        "og_description": "Ingeniero de software senior (.NET y Azure) que construye con seguridad aplicada. Portfolio de seguridad con el estado y la evidencia de cada control.",
+        "og_description": "Ingeniero de software senior y arquitecto (.NET y Azure) que construye con seguridad aplicada. Portfolio de seguridad con el estado y la evidencia de cada control.",
         "og_type": "profile",
         "canonical": f"{SITE}/",
         "head_extra": JSON_LD,
