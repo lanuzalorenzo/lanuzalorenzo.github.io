@@ -15,88 +15,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Verificación (secretos y enlaces)
+  sitio:
+    name: Construir y publicar
+    uses: lanuzalorenzo/core/.github/workflows/sitio-estatico.yml@af1497de393e18b0bc2db0589295c0b977fab328
     permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Escanear secretos
-        uses: lanuzalorenzo/core/actions/gitleaks@v1.9
-
-      - name: Comprobar el HTML generado
-        run: python3 scripts/build.py --check
-
-      - name: Comprobar enlaces
-        uses: lanuzalorenzo/core/actions/check-links@v1.9
-        with:
-          skip: src
-
-  deploy:
-    name: Publicar
-    needs: verify
-    if: github.event_name == 'push'
-    permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
-      actions: read
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Configure Pages
-        uses: actions/configure-pages@v6
-      - name: Prepare site
-        run: |
-          mkdir -p _site
-          cp -R index.html portfolio.html comicteca.html api.html eventos.html ia.html styles.css app.js robots.txt sitemap.xml favicon.svg favicon.png assets .nojekyll _site/
-      - name: Upload site
-        id: upload
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-      - name: Esperar el artefacto
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
-        run: |
-          # El servicio de artefactos tarda unos segundos en exponer el recién subido;
-          # deploy-pages lo consulta de inmediato y, mientras no lo ve, falla con
-          # «No artifacts named github-pages». Sondeamos el id concreto que acaba de
-          # devolver la subida, así un artefacto viejo de otro intento no cuenta.
-          if [ -z "${ARTIFACT_ID}" ]; then
-            echo "la subida no devolvió artifact_id" >&2
-            exit 1
-          fi
-          for intento in $(seq 1 12); do
-            respuesta=$(gh api --include "repos/${{ github.repository }}/actions/artifacts/${ARTIFACT_ID}" 2>/dev/null || true)
-            codigo=$(printf '%s\n' "${respuesta}" | head -n1 | awk '{print $2}')
-            case "${codigo}" in
-              200)
-                echo "artefacto ${ARTIFACT_ID} disponible"
-                exit 0
-                ;;
-              404|410|"")
-                echo "intento ${intento}: el artefacto ${ARTIFACT_ID} aún no aparece"
-                sleep 10
-                ;;
-              *)
-                echo "la API devolvió ${codigo} al consultar el artefacto ${ARTIFACT_ID}" >&2
-                exit 1
-                ;;
-            esac
-          done
-          echo "el artefacto ${ARTIFACT_ID} no aparece tras 120 s" >&2
-          exit 1
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+    with:
+      build: python3 scripts/build.py --check
+      enlaces-skip: src
+      enlaces-sitio: _site
+      preparar: bash scripts/preparar-sitio.sh
+      publicar: _site

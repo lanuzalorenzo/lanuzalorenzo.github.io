@@ -18,9 +18,10 @@ Sitio estático de presentación profesional, experiencia, especialidades y proy
 
 ## Estructura
 
-La cabecera y el pie viven en `identidad/plantilla.tpl`; la nav canónica, en `identidad/shell.py`; el contenido de cada página, en `src/pages/`. Los seis HTML de la raíz son artefactos generados: no se editan a mano.
+La cabecera y el pie los compone la capa de identidad de `core`, descargada en `_identidad/` con la versión de `identidad.version`; la nav de esta web y los datos de cada página están en `scripts/build.py` y en `src/pages/`. Los seis HTML de la raíz son artefactos generados: no se editan a mano.
 
 ```bash
+bash scripts/identidad.sh         # descarga _identidad/ y comprueba sus huellas
 python3 scripts/build.py          # regenera index.html, portfolio.html, comicteca.html, api.html, eventos.html e ia.html
 python3 scripts/build.py --check  # falla si lo versionado no coincide con lo generado
 ```
@@ -41,7 +42,7 @@ Las cabeceras HTTP las fija GitHub Pages, no este repositorio: no se presentan c
 3. En GitHub, abre **Settings → Pages** y selecciona **GitHub Actions** como origen de publicación.
 4. El workflow de `.github/workflows/pages.yml` desplegará el sitio. La dirección será `https://lanuzalorenzo.github.io/`.
 
-Cada `push` a `main` volverá a publicar la web. El workflow copia a `_site` solo los archivos públicos del sitio (`index.html`, `portfolio.html`, `comicteca.html`, `api.html`, `eventos.html`, `ia.html`, `styles.css`, `app.js`, `assets`, favicons, `.nojekyll`, `robots.txt` y `sitemap.xml`), de modo que las fuentes de las páginas (`src/`), la documentación interna y el historial de Git no forman parte del artefacto. Al cambiar el contenido, actualiza `lastmod` en `sitemap.xml`.
+Cada `push` a `main` volverá a publicar la web. El workflow reutilizable de `core` escanea secretos, descarga la capa de identidad, construye y verifica, y publica con `scripts/preparar-sitio.sh`: las páginas generadas, `styles.css`, `app.js`, `assets`, favicons, `.nojekyll`, `robots.txt`, `sitemap.xml` y `_identidad/`. Así, las fuentes de las páginas (`src/`), la documentación interna y el historial de Git no forman parte del artefacto. Al cambiar el contenido, actualiza `lastmod` en `sitemap.xml`.
 
 El botón **Descargar CV** entrega el PDF real alojado en `assets/cv/lanuza-lorenzo-cv.pdf` (CV de 2 páginas optimizado para ATS), no una copia impresa de la página. Para actualizarlo, reemplaza ese fichero manteniendo el mismo nombre: la URL no cambia y los enlaces ya compartidos siguen funcionando.
 
@@ -51,7 +52,7 @@ El botón **Descargar CV** entrega el PDF real alojado en `assets/cv/lanuza-lore
 
 - Pull request obligatorio.
 - Cero aprobaciones obligatorias: el repositorio tiene un solo mantenedor y GitHub no permite aprobar el propio PR.
-- Check `Verificación (secretos y enlaces)` en verde.
+- Check `Construir y publicar / Verificar y construir` en verde: el del workflow reutilizable de `core` que construye, verifica y publica.
 - Rama actualizada antes del merge.
 - Squash como único método de merge.
 - Force push y borrado de `main` bloqueados.
