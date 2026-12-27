@@ -17,6 +17,7 @@ Sitio estático publicado con GitHub Pages. Presenta el perfil profesional compl
 - Las carpetas `assets/marca/`, `assets/iconos/` y `assets/social/` documentan sus piezas en su `README.md`.
 - Nada de dependencias externas para iconos ni diagramas: SVG en línea o archivos del propio repositorio.
 - Conserva el diseño adaptable, la accesibilidad, la navegación por teclado y el soporte para movimiento reducido.
+- Toda pantalla nueva o cambio de layout se especifica por escrito antes de programar y parte de `DESIGN.md`; se comprueba sobre captura o medición real a 320, 375, 768, 1024 y 1440 px. La lectura del CSS no aprueba un layout; sin medición queda **Parcial**.
 
 ## Convenciones técnicas
 
