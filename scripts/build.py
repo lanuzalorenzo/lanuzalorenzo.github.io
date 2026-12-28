@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://lanuzalorenzo.github.io"
-VERSION_CSS = "20261227b"
+VERSION_CSS = "20261228a"
 VERSION_JS = "20261210a"
 OG_IMAGE = f"{SITE}/assets/social/og-image.jpg?v=20261105b"
 OG_IMAGE_ALT = "Lorenzo Lanuza — Senior Software Engineer &amp; Architect, .NET y Cloud Security"
@@ -83,7 +83,7 @@ except ModuleNotFoundError:
 
 # Lo que no viaja en los campos de `pagina()`: favicons, sitemap y autoría.
 HEAD_COMUN = """    <script>if (location.hash) document.documentElement.classList.add("landing-hash");</script>
-    <meta property="og:updated_time" content="2026-11-28T00:00:00+01:00">
+    <meta property="og:updated_time" content="2026-12-28T00:00:00+01:00">
     <meta name="author" content="Lorenzo Lanuza Arellano">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/marca/favicon-16.png?v=20261105a">
     <link rel="icon" href="favicon.svg?v=20261105a" type="image/svg+xml">
@@ -156,9 +156,9 @@ PAGES = [
     {
         "file": "comicteca.html",
         "title": "Comicteca — Lorenzo Lanuza",
-        "description": "Aplicación principal del portfolio: colección de cómics con Blazor WASM y API .NET 10, 135 pruebas y modelo de amenaza STRIDE.",
+        "description": "Aplicación principal del portfolio: colección de cómics con Blazor WebAssembly y API .NET 10 en Docker local, 426 pruebas y modelo de amenaza STRIDE.",
         "og_title": "Comicteca — Lorenzo Lanuza",
-        "og_description": "Aplicación principal del portfolio: colección de cómics con Blazor WASM y API .NET 10, 135 pruebas y modelo de amenaza STRIDE.",
+        "og_description": "Aplicación principal del portfolio: colección de cómics con Blazor WebAssembly y API .NET 10 en Docker local, 426 pruebas y modelo de amenaza STRIDE.",
         "og_type": "website",
         "canonical": f"{SITE}/comicteca.html",
         "head_extra": "",
@@ -166,9 +166,9 @@ PAGES = [
     {
         "file": "api.html",
         "title": "EcommerceApi — Lorenzo Lanuza",
-        "description": "Banco de pruebas del portfolio: API .NET 10 con OAuth 2.0 y Entra ID, aislamiento BOLA, 94 pruebas, SAST/SCA/IaC y SBOM atestado con cosign.",
+        "description": "Banco de pruebas del portfolio: API .NET 10 con OAuth 2.0 y Entra ID, aislamiento BOLA, 166 pruebas, SAST/SCA/IaC y SBOM atestado con cosign.",
         "og_title": "EcommerceApi — Lorenzo Lanuza",
-        "og_description": "Banco de pruebas del portfolio: API .NET 10 con OAuth 2.0 y Entra ID, aislamiento BOLA, 94 pruebas, SAST/SCA/IaC y SBOM atestado con cosign.",
+        "og_description": "Banco de pruebas del portfolio: API .NET 10 con OAuth 2.0 y Entra ID, aislamiento BOLA, 166 pruebas, SAST/SCA/IaC y SBOM atestado con cosign.",
         "og_type": "website",
         "canonical": f"{SITE}/api.html",
         "head_extra": "",

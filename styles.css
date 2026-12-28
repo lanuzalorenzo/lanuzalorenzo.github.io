@@ -358,6 +358,10 @@ a code{
 @media (max-width: 480px){
   .page-diagram .dl{ letter-spacing: .02em; }
   .page-diagram .dl-boundary{ letter-spacing: .12em; }
+  .workload-section .spec-row, .ai-section .spec-row, .portfolio-section .spec-row{ grid-template-columns: minmax(0, 1fr); }
+  .workload-section .spec-row .module-status, .ai-section .spec-row .module-status, .portfolio-section .spec-row .module-status{ grid-column: 1; }
+  .workload-section .spec-row .module-link, .workload-section .spec-none, .ai-section .spec-row .module-link, .ai-section .spec-none, .portfolio-section .spec-row .module-link, .portfolio-section .spec-none{ grid-column: 1; justify-self: start; text-align: left; }
+  .module-status{ max-width: 100%; white-space: normal; }
 }
 @media (max-width: 360px){
   .page-diagram .dl{ letter-spacing: 0; }

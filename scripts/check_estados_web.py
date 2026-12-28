@@ -17,8 +17,15 @@ https://github.com/lanuzalorenzo/lab-api-local-azure); se descarga de `main`.
 Para probarla con copias locales:
 
     COMICTECA_DOC=../comicteca/docs/capacidades.md \\
+    COMICTECA_PRUEBAS_DOC=../comicteca/docs/pruebas.md \\
+    COMICTECA_DESIGN_DOC=../comicteca/DESIGN.md \\
     LAB_API_DOC=../lab-api-local-azure/docs/capacidades.md \\
     python3 scripts/check_estados_web.py
+
+`COMICTECA_DOC` y `LAB_API_DOC` apuntan a la matriz `docs/capacidades.md`;
+`COMICTECA_PRUEBAS_DOC` a `docs/pruebas.md` de Comicteca, de donde sale el
+recuento de pruebas .NET; y `COMICTECA_DESIGN_DOC` a su `DESIGN.md`, de donde
+sale la medición e2e web.
 
 Sale con código 1 si encuentra cualquier diferencia.
 """
@@ -52,48 +59,43 @@ MESES = {
 
 # Fila de la página -> fragmento que identifica su fila en la matriz de origen.
 COMICTECA_FILAS = {
-    "Carga la colección desde el CSV de demostración": "Carga el CSV de demostración",
-    "Agrupa por serie y editorial y resume los tomos": "Agrupa por serie y editorial",
-    "Busca por título y editorial": "Busca por título y editorial",
-    "Alta y baja de series y tomos desde la web": "Alta y baja de series y tomos desde la web",
-    "Alta y baja de series y tomos por API": "Alta y baja de series y tomos por API",
-    "CORS con denegación por defecto": "CORS con denegación por defecto",
-    "Cabeceras de seguridad y CSP en la API y en la web": "Cabeceras de seguridad y CSP en la API y en la web",
-    "Límite de 120 peticiones por minuto y por IP": "Límite de 120 peticiones por minuto",
-    "Cuerpo de petición limitado a 16 KB": "Cuerpo máximo de 16 KB",
-    "ProblemDetails ante una excepción no controlada": "ProblemDetails ante una excepción",
-    "Salud anónima sin datos de la colección": "Salud anónima",
-    "Entra ID con una sola cuenta permitida, con emisor de prueba y tenant real": "Autenticación con Entra ID y una sola cuenta",
-    "La API no arranca sin los valores de autenticación": "La API no arranca sin autenticación",
-    "Rastro de cada escritura con la cuenta que la hizo": "Rastro de cada escritura",
-    "Alta y baja con la cuenta real desde la web publicada": "Sesión en la web con Entra ID",
-    "Dos identidades en la base: migración y aplicación": "Escribe con un usuario sin DDL",
-    "Cliente Android en .NET MAUI": "Cliente Android (.NET MAUI)",
-    "Copia de la base restaurable e íntegra, en local y en Azure SQL": "Copia restaurable, en local y en Azure",
+    "Dominio del Catálogo y de la cuenta": "Dominio del Catálogo y de la cuenta",
+    "API de «Mi colección»": "API de «Mi colección»",
+    "Estados de cuenta": "Estados de cuenta",
+    "Catálogo y mantenimiento": "Catálogo y mantenimiento",
+    "Búsqueda por EAN/ISBN": "Búsqueda por EAN/ISBN",
+    "Conciliación y cuarentena": "Conciliación y cuarentena",
+    "Auditoría": "Auditoría",
+    "CORS con denegación por defecto": "Controles compartidos",
+    "Cabeceras de seguridad y CSP en la web": "Cabeceras de la web",
+    "Límite de 120 peticiones por minuto y por IP": "Controles compartidos",
+    "Cuerpo de petición limitado a 16 KB": "Controles compartidos",
+    "ProblemDetails ante una excepción no controlada": "Controles compartidos",
+    "Salud anónima sin datos de la colección": "Controles compartidos",
+    "Autenticación local sin modo abierto": "Autenticación local",
+    "Web en Chromium con sesión y cinco anchos": "Web en Chromium",
+    "Aviso de privacidad": "Aviso de privacidad",
+    "Pila Docker local con API, web y proxy": "Pila Docker local",
+    "Copia SQLite restaurable e íntegra": "Copia y restauración",
     "Compilación en Release sin avisos y formato": "Compila en Release sin avisos",
-    "Interfaz en Chromium a 375 px con sesión": "CI: interfaz en navegador (375 px)",
-    "Gitleaks sobre el historial completo": "CI: Gitleaks sobre el historial",
-    "CodeQL con el conjunto security-extended": "CI: análisis estático",
-    "Trivy sobre las dos imágenes y web sin root": "CI: imágenes de contenedor",
-    "Despliegue en Azure: web, API y Azure SQL": "Despliegue en Azure",
-    "Varias personas con su cuenta": "Varias personas con su cuenta",
-    "Aviso de novedades por serie": "Aviso de novedades",
+    "Recursos y presupuesto de Azure retirados": "Recursos de Azure",
+    "Cliente Android en .NET MAUI": "Cliente Android",
 }
 
 API_FILAS = {
     "Validación de JWT: firma, emisor, audiencia, expiración y desfase de reloj": "Validación JWT: firma",
     # La fila de la web nombra la política por defecto; la matriz la cubre con la autorización por propietario.
-    "Autorización por endpoint con política por defecto": "Autorización por propietario (BOLA/IDOR)",
+    "Autorización por endpoint con scope o rol (BFLA)": "Autorización por scope o rol por endpoint (BFLA)",
     "BOLA/IDOR: los pedidos se filtran por UserId": "Autorización por propietario (BOLA/IDOR)",
     "Mass assignment cerrado con DTO de entrada": "DTOs de entrada",
     "CORS restrictivo: sin allowlist se deniega el origen": "CORS con denegación por defecto",
     "Rate limiting de 120 peticiones por minuto y por IP": "Rate limit global de 120 req/min por IP",
     "Cuerpo de petición limitado a 16 KB en escrituras": "Límite de cuerpo de 16 KB",
-    "Problem Details y cabeceras de seguridad": (
-        "Contrato de error único",
-        "Cabeceras de seguridad y política de contenido restrictiva",
+    "Problem Details: contrato de error único": "Contrato de error único",
+    "Cabeceras de seguridad y política de contenido restrictiva": (
+        "Cabeceras de seguridad y política de contenido restrictiva"
     ),
-    "7 pruebas de arquitectura: regla de dependencias entre capas": "Arquitectura por capas con dependencias en una sola dirección",
+    "9 pruebas de arquitectura: regla de dependencias entre capas": "Arquitectura por capas con dependencias en una sola dirección",
     "Persistencia transaccional en SQLite, importes en céntimos": "Persistencia transaccional sobre SQLite",
     "Outbox transaccional con reintentos y dead-letter": "Outbox transaccional",
     "Consumidor idempotente con registro de mensajes procesados": "Consumidor idempotente",
@@ -112,10 +114,10 @@ API_FILAS = {
 
 # Recuentos por proyecto: fila de la página -> fila de la tabla de pruebas.
 API_PROYECTOS = {
-    "7 pruebas de arquitectura: regla de dependencias entre capas": "EcommerceApi.Architecture.Tests",
-    "45 pruebas de dominio y aplicación": "EcommerceApi.UnitTests",
+    "9 pruebas de arquitectura: regla de dependencias entre capas": "EcommerceApi.Architecture.Tests",
+    "54 pruebas de dominio y aplicación": "EcommerceApi.UnitTests",
     "13 pruebas de infraestructura sobre SQLite real": "EcommerceApi.Infrastructure.Tests",
-    "29 pruebas de integración HTTP: 401, validación, BOLA y contrato": "EcommerceApi.Tests",
+    "90 pruebas de integración HTTP: JWT, BOLA, CORS y contrato": "EcommerceApi.Tests",
 }
 
 PAGINAS = {
@@ -124,20 +126,35 @@ PAGINAS = {
         "env": "COMICTECA_DOC",
         "filas": COMICTECA_FILAS,
         "sin_fila": [
-            "135 pruebas .NET correctas en la solución",
-            "Renovación de MSAL bajo la CSP",
+            "426 pruebas .NET correctas en la solución",
+            "Aviso de novedades por serie",
         ],
         # Filas sin fila propia en la matriz: su estado se fija aquí y no debe moverse.
         "esperadas": {
-            "135 pruebas .NET correctas en la solución": "Validado",
-            "Renovación de MSAL bajo la CSP": "Pendiente",
+            "426 pruebas .NET correctas en la solución": "Validado",
+            "Aviso de novedades por serie": "Diseño",
         },
-        "textos": ["renovación de MSAL bajo"],
+        "textos": ["Autenticación local", "SQLite", "recursos de Azure"],
         "fecha": "es",
-        "pruebas": r"(\d+) pruebas \.NET correctas",
-        # El recuento vive en pruebas.md, no en la matriz de capacidades.
+        "pruebas": r"(\d+) pruebas \.NET",
+        # El total .NET es la suma de Comicteca.Tests y Comicteca.Client.Tests.
+        "pruebas_suma": r"`Comicteca\.Tests` (\d+) pruebas, `Comicteca\.Client\.Tests` (\d+)",
         "pruebas_url": "https://raw.githubusercontent.com/lanuzalorenzo/comicteca/main/docs/pruebas.md",
         "pruebas_env": "COMICTECA_PRUEBAS_DOC",
+        "cifras": [
+            {
+                "nombre": "pruebas del núcleo Android",
+                "pagina": r"(\d+) pruebas del núcleo",
+                "fuente": r"(\d+) pruebas del núcleo",
+            },
+            {
+                "nombre": "e2e web",
+                "pagina": r"(\d+) comprobaciones en verde y (\d+) observada",
+                "fuente": r"(\d+)\s+comprobaciones(?: e2e web)? en verde y (\d+)\s+observada",
+                "url": "https://raw.githubusercontent.com/lanuzalorenzo/comicteca/main/DESIGN.md",
+                "env": "COMICTECA_DESIGN_DOC",
+            },
+        ],
     },
     "api.html": {
         "url": "https://raw.githubusercontent.com/lanuzalorenzo/lab-api-local-azure/main/docs/capacidades.md",
@@ -221,7 +238,10 @@ def claves(valor) -> tuple[str, ...]:
 
 def fecha_fuente(cfg: dict, markdown: str) -> date | None:
     if cfg["fecha"] == "es":
-        m = re.search(r"La última comprobación(?: en local)? es del (\d{1,2}) de (\w+) de (\d{4})", markdown)
+        m = re.search(
+            r"La última (?:comprobación(?: en local)?|pasada local) es del (\d{1,2}) de (\w+) de (\d{4})",
+            markdown,
+        )
         if m and m.group(2) in MESES:
             return date(int(m.group(3)), MESES[m.group(2)], int(m.group(1)))
         return None
@@ -340,18 +360,53 @@ def comprobar(nombre: str, cfg: dict) -> list[str]:
             if cfg.get("pruebas_url")
             else markdown
         )
-        en_fuente = patron.search(fuente_pruebas)
         if not en_pagina:
             fallos.append(f"{nombre}: no encuentro el recuento de pruebas en la página")
+        elif cfg.get("pruebas_suma"):
+            partes = re.search(cfg["pruebas_suma"], fuente_pruebas)
+            if not partes:
+                fallos.append(f"{nombre}: no encuentro los recuentos de pruebas en la fuente")
+            else:
+                total = sum(int(parte) for parte in partes.groups())
+                if int(en_pagina.group(1)) != total:
+                    fallos.append(
+                        f"{nombre}: la página dice {en_pagina.group(1)} pruebas .NET y la "
+                        f"fuente suma {' + '.join(partes.groups())} = {total}"
+                    )
+                else:
+                    print(
+                        f"  ok    {en_pagina.group(1)} pruebas .NET "
+                        f"({' + '.join(partes.groups())})"
+                    )
+        else:
+            en_fuente = patron.search(fuente_pruebas)
+            if not en_fuente:
+                fallos.append(f"{nombre}: no encuentro el recuento de pruebas en la fuente")
+            elif en_pagina.groups() != en_fuente.groups():
+                fallos.append(
+                    f"{nombre}: la página dice {' y '.join(en_pagina.groups())} y la fuente "
+                    f"{' y '.join(en_fuente.groups())}"
+                )
+            else:
+                print(f"  ok    {' y '.join(en_pagina.groups())} pruebas")
+
+    for cifra in cfg.get("cifras", []):
+        en_pagina = re.search(cifra["pagina"], html)
+        texto_fuente = markdown
+        if cifra.get("url"):
+            texto_fuente = leer_fuente({"url": cifra["url"], "env": cifra.get("env", "")})
+        en_fuente = re.search(cifra["fuente"], texto_fuente)
+        if not en_pagina:
+            fallos.append(f"{nombre}: no encuentro en la página la cifra de {cifra['nombre']}")
         elif not en_fuente:
-            fallos.append(f"{nombre}: no encuentro el recuento de pruebas en la fuente")
+            fallos.append(f"{nombre}: no encuentro en la fuente la cifra de {cifra['nombre']}")
         elif en_pagina.groups() != en_fuente.groups():
             fallos.append(
-                f"{nombre}: la página dice {' y '.join(en_pagina.groups())} y la fuente "
-                f"{' y '.join(en_fuente.groups())}"
+                f"{nombre}: la página dice {' y '.join(en_pagina.groups())} en {cifra['nombre']} "
+                f"y la fuente {' y '.join(en_fuente.groups())}"
             )
         else:
-            print(f"  ok    {' y '.join(en_pagina.groups())} pruebas")
+            print(f"  ok    {cifra['nombre']}: {' y '.join(en_pagina.groups())}")
 
     for fila, proyecto in cfg.get("proyectos", {}).items():
         m = re.match(r"(\d+) pruebas", fila)

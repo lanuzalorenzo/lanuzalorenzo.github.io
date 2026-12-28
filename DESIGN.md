@@ -243,7 +243,7 @@ Ninguna tarjeta lleva radio. Bordes de 1 px con `line` para separar; `line-stron
 5. **Filas.** `spec-table` con una `spec-row` por artefacto. La fila es la unidad de lectura y la única que declara estado.
 6. **Cierre.** `portfolio-cta` con dos enlaces: el repositorio y la fuente completa de la página —guía de lectura, tabla de estado o hoja de ruta.
 
-**Lo que se repite.** La cabecera, la barra de control, el `summary` de grupo, la fila, la insignia y el cierre; el marco `.frame` del paquete, el paso vertical entre secciones y los cortes de 850 y 620 px. Cambia el contenido —títulos, nombres, enlaces y estados—, no la forma.
+**Lo que se repite.** La cabecera, la barra de control, el `summary` de grupo, la fila, la insignia y el cierre; el marco `.frame` del paquete, el paso vertical entre secciones y los cortes de 850, 620 y 480 px. Cambia el contenido —títulos, nombres, enlaces y estados—, no la forma.
 
 **Lo que no se repite.** Ni una tarjeta por artefacto, ni un contador por estado, ni una insignia en el título del grupo, ni una insignia de más en la fila, ni un color de estado fuera de su insignia.
 
@@ -258,8 +258,8 @@ Ninguna tarjeta lleva radio. Bordes de 1 px con `line` para separar; `line-stron
 | Página | Agrupa por | Fila | Estado | Contenido |
 |---|---|---|---|---|
 | `portfolio.html` | capa del modelo (5 grupos) | `spec-row` | insignia, una vez | 12 módulos |
-| `comicteca.html` | familia de control (6 grupos) | `spec-row` | insignia, una vez | 28 controles y límites |
-| `api.html` | familia de control (5 grupos) | `spec-row` | insignia, una vez | 28 controles y límites |
+| `comicteca.html` | familia de control (6 grupos) | `spec-row` | insignia, una vez | 23 controles y límites |
+| `api.html` | familia de control (5 grupos) | `spec-row` | insignia, una vez | 29 controles y límites |
 | `eventos.html` | familia de control (2 grupos) | `spec-row` | insignia, una vez | 16 controles |
 | `ia.html` | guías por trabajo y resultados o límites por tema (7 grupos) | `spec-row` | insignia solo en resultados y límites | 9 guías y 14 resultados y límites |
 
@@ -271,17 +271,17 @@ Ninguna tarjeta lleva radio. Bordes de 1 px con `line` para separar; `line-stron
 
 | Estado | Clase | Token | Etiquetas |
 |---|---|---|---|
-| Validado | `status-validated` | `--state-valid` | `Validado`, `Validado en CI`, `Validado en local`, `Validado · documental`, `Validado · uso` |
+| Validado | `status-validated` | `--state-valid` | `Validado`, `Validado en CI`, `Validado en local`, `Validado en local y CI`, `Validado · documental`, `Validado · uso` |
 | Parcial | `status-partial` | `--state-partial` | `Parcial`, `Parcial · local`, `Parcial · PIM`, `Parcial · plantilla` |
 | Runbook preparado | `status-design` | `--state-design` | `Diseño · runbook listo` |
-| Diseño | `status-design` | `--state-design` | `Diseño`, `Diseño + IaC` |
+| Diseño | `status-design` | `--state-design` | `Diseño`, `Diseño + IaC`, `Diseño · validación estática` |
 | Pendiente | `status-pending` | `--state-pending` | `Pendiente`, `Fuera de alcance` |
 
 **La clase fija el estado; la etiqueta no lo deduce.** `Validado en local` se queda en Validado; la clase Parcial usa `Parcial · local`. No se promueve ni degrada ningún estado por la etiqueta. «Fuera de alcance» es la forma de Pendiente cuando el límite es de alcance, no trabajo que falte. La insignia no promete más que la fila.
 
 **El color, en la insignia.** El color de estado tiñe el texto y el fondo de la insignia al 18 % (`--state-*-bg`), con borde transparente. No hay estado en el fondo de una página, sección o tarjeta, en el borde de una fila, en el punto de un grupo, en un título ni en una barra. El color es refuerzo: el texto es el dato y el que lee un lector de pantalla.
 
-**La insignia.** Píldora de `999px`, fondo teñido al 18 % y borde transparente, `4px 10px`, etiqueta de 11 px en escritorio y 12 px a 620, en caja alta y peso 750, `white-space: nowrap`. El contraste se mide sobre la superficie tintada real, 4,5:1 mínimo. No lleva icono propio ni cambia de forma entre páginas.
+**La insignia.** Píldora de `999px`, fondo teñido al 18 % y borde transparente, `4px 10px`, etiqueta de 11 px en escritorio y 12 px a 620, en caja alta y peso 750, `white-space: nowrap` salvo a 480 px o menos, que envuelve si no cabe. El contraste se mide sobre la superficie tintada real, 4,5:1 mínimo. No lleva icono propio ni cambia de forma entre páginas.
 
 **Estados compuestos.** Un texto que une dos estados —una validación con PIM parcial, por ejemplo— no lleva dos insignias ni el color del estado más alto. Se parte en dos filas si cada estado tiene evidencia propia, o se queda con el estado más bajo y el matiz en el texto.
 
@@ -312,6 +312,7 @@ En API, eventos e IA, el nombre es `span.spec-name` y no lleva detalle; la fila 
 - **Escritorio:** tres columnas `minmax(0, 1fr) auto minmax(0, 13rem)`, 16 px de hueco, 8 px arriba y abajo, línea inferior de 1 px con `line`. Las filas de guía de `ia.html` usan dos columnas: nombre y enlace. La primera fila no lleva borde superior.
 - **A 850 px:** dos columnas; el nombre ocupa las dos, la insignia queda a la izquierda y la evidencia a la derecha en la segunda línea.
 - **A 620 px:** igual, con el contador de grupo oculto.
+- **A 480 px:** la fila pasa a una columna; insignia y enlace se alinean a la izquierda y la insignia no desborda. Medido el 2026-12-28 en Chromium a 320, 375, 768, 1024 y 1440 px en las seis páginas: sin desbordamiento horizontal de página ni recorte de insignias.
 - **La fila no se mueve al abrir o cerrar el grupo:** el `details` abre debajo y la fila conserva su sitio.
 - **El grupo** lleva el tipo en el título, el número de filas en el contador y el punto de apertura en cian cuando está abierto. El punto no es un estado.
 - **La evidencia ausente** se escribe, no se esconde: `Sin evidencia` con el mismo tamaño que el enlace y sin `aria-hidden`.
