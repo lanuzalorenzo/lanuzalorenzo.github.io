@@ -76,13 +76,13 @@ spacing:
   "4xl": "64px"
 components:
   button-primary:
-    backgroundColor: "{colors.surface-deep}"
+    backgroundColor: "{colors.paper-deep}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
     padding: "0 19px"
     height: "48px"
   button-primary-hover:
-    backgroundColor: "color-mix(in srgb, {colors.surface-deep} 82%, {colors.accent})"
+    backgroundColor: "{colors.surface-selected}"
   button-quiet:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
@@ -104,7 +104,7 @@ components:
 
 **Idea rectora: "el plano de una instalación".**
 
-La web se lee como la documentación de un sistema: fondo navy profundo, una sola tinta clara, un cian que señala lo activo y nada más, y líneas finas que ordenan sin decorar. No hay tarjetas flotantes ni superficies amables: hay bandas, separadores y una retícula que se ve. La densidad es alta y la jerarquía se construye con tamaño y espacio, no con color.
+La web se lee como la documentación de un sistema: fondo navy profundo, superficies planas para agrupar, una sola tinta clara, un cian que señala lo activo y nada más, y líneas finas que ordenan sin decorar. No hay tarjetas flotantes, sombras difusas ni radios de tarjeta: hay superficies (`surface`, `surface-deep`), bandas, separadores y una retícula que se ve. La densidad es alta y la jerarquía se construye con tamaño, contraste y espacio, no con color.
 
 La marca aparece poco y siempre como firma: el retrato, el punto cian del estado, el monograma. El protagonismo lo lleva el contenido.
 
@@ -130,7 +130,7 @@ Paleta fría de dos profundidades y un acento cian. Todo lo demás se deriva con
 - **Gris azulado** (`#a3b8c9`): texto secundario, 9,15:1 sobre el fondo.
 
 ### Estados (no son paleta)
-- **Validado** (`#6ee7b7`), **Parcial** (`#fde68a`), **Diseño** (`#93c5fd`), **Pendiente** (`#cbd5e1`): solo en el texto de la insignia de una fila de resultado. Nunca en fondos, bordes, títulos, contadores ni controles. Las guías de `ia.html` no llevan insignia. «Runbook preparado» se muestra como «Diseño · runbook listo» y usa el color de Diseño.
+- **Validado** (`#6ee7b7`), **Parcial** (`#fde68a`), **Diseño** (`#93c5fd`), **Pendiente** (`#cbd5e1`): tiñen la insignia de una fila de resultado —texto y fondo al 18 % (`--state-*-bg`)— y nada más. Nunca en fondos de página, sección o tarjeta, bordes, títulos ni controles. Las guías de `ia.html` no llevan insignia. «Runbook preparado» se muestra como «Diseño · runbook listo» y usa el color de Diseño.
 
 ### Reglas con nombre
 **La regla del acento único.** El cian no se usa dos veces en el mismo bloque con dos funciones distintas. Si hay que distinguir algo más, se distingue con tamaño, peso o espacio.
@@ -183,36 +183,37 @@ No hay sombras difusas de color. La profundidad se construye por tono —`paper`
 
 ## Shapes
 
-El contenedor es recto: las bandas, la fila destacada del índice y las tarjetas de aptitud no llevan radio ni borde propio. El radio queda para lo pequeño:
+El contenedor es recto: las bandas, las filas destacadas del índice y las superficies de tarjeta no llevan radio. Las tarjetas usan `surface` y un borde de 1 px con `line`. El radio queda para lo pequeño:
 
 - Etiqueta de módulo: `4px`.
 - Píldora de estado o de capa: `999px`.
 - Círculo: `50%` en retrato, punto de estado y control redondo.
 
-Ninguna tarjeta lleva radio. Bordes de 1 px con `line` para separar; `line-strong` solo cuando el borde delimita un control y necesita 3:1. Sin tarjeta dentro de tarjeta. Los rótulos del gráfico son textura: no llevan un dato que no esté en la placa y no bajan de 11 px; si no caben, se acortan o se quitan.
+Ninguna tarjeta lleva radio. Bordes de 1 px con `line` para separar; `line-strong` solo sobre superficies estáticas cuando el borde delimita un control y necesita 3:1; en hover y selección el borde es `accent`. Sin tarjeta dentro de tarjeta. Los rótulos del gráfico son textura: no llevan un dato que no esté en la placa y no bajan de 11 px; si no caben, se acortan o se quitan.
 
 ## Components
 
 ### Buttons
 - **Forma:** recta, sin radio; 48 px de alto y 19 px de relleno lateral.
-- **Primary:** superficie hundida, tinta clara, etiqueta de 11 px en caja alta. Se eleva 2 px al pasar el ratón.
-- **Quiet:** transparente con borde `line-strong`; al pasar el ratón, superficie elevada.
-- **Hover / Focus:** el foco es un contorno de 2 px en cian con 4 px de separación. Nunca se quita.
+- **Primary (`button-dark`):** `paper-deep`, borde `line-strong` y tinta clara; en hover pasa a `surface-selected` con borde `accent`. Se eleva 2 px al pasar el ratón.
+- **Accent (`button-light`):** relleno `accent` con texto `paper`; un solo CTA de este tipo por página.
+- **Quiet:** transparente con borde `line-strong`; al pasar el ratón, `surface-hover` con borde `accent`.
+- **Hover / Focus:** el foco es un contorno de 2 px en `accent` con 4 px de separación. Nunca se quita.
 
 ### Chips
-- **Insignias:** píldora de `999px`, fondo transparente y borde `line`; el color de estado va solo en el texto. Detalle en «El estado».
+- **Insignias:** píldora de `999px`, fondo teñido al 18 % (`--state-*-bg`) y texto en el color de estado. Detalle en «El estado».
 
 ### Cards / Containers
 - **Corner Style:** ninguna.
-- **Background:** `surface` sobre `paper`; `paper-deep` y `surface-deep` hacen de banda.
-- **Shadow Strategy:** sin sombra. La profundidad la da el tono.
-- **Border:** ninguno en aptitud; la tarjeta de módulo se retiró al aplicar la fila tipo. El proyecto no es tarjeta: es una fila del índice de la portada, sin relleno propio.
-- **Internal Padding:** 22–26 px en la tarjeta de aptitud.
-- **Sobre la banda:** las tarjetas de aptitud se apoyan sobre `surface-deep`.
+- **Background:** `surface` sobre `paper`; en interacción, `surface-hover`; en selección, `surface-selected`. `paper-deep` y `surface-deep` hacen de banda.
+- **Shadow Strategy:** sin sombra. La profundidad la da el tono y el borde.
+- **Border:** 1 px con `line` en tarjetas estáticas; `accent` en hover, foco y selección. La tarjeta de módulo se retiró al aplicar la fila tipo; la fila de proyecto de la portada es una superficie interactiva con nombre, descriptor y flecha.
+- **Internal Padding:** 16–24 px según la tarjeta.
+- **Sobre la banda:** las filas de proyecto se apoyan sobre `surface-deep`.
 
 ### Índice de proyectos
-- **Forma:** la portada no escala con el catálogo. Un índice de filas: la aplicación principal ocupa una fila completa, con antetítulo en cian, nombre a 28–40 px y una línea; debajo, los laboratorios en tres columnas con nombre, descriptor de tres palabras y flecha. Una línea de 1 px es la única separación.
-- **Sin cajas:** ni tarjetas, ni filtros, ni píldoras de tecnologías. Cada fila tiene un solo destino; el detalle y el diagrama viven en su página.
+- **Forma:** la portada no escala con el catálogo. Un índice de filas en superficies planas: la aplicación principal ocupa una fila completa, con antetítulo en cian, nombre a 28–40 px y una línea; debajo, los laboratorios en tres columnas con nombre, descriptor de tres palabras y flecha. Cada fila lleva `ui-card` y `ui-card-interactive`, con borde `line` que pasa a `accent` en hover.
+- **Sin adornos:** ni filtros, ni píldoras de tecnologías, ni tarjeta dentro de tarjeta. Cada fila tiene un solo destino; el detalle y el diagrama viven en su página.
 - **Crecimiento:** un proyecto nuevo es una fila más, no un bloque nuevo.
 - **Diagramas:** cada uno vive en la cabecera de su página, en `.page-diagram`, con 560 px de ancho máximo; en la portada solo queda el del hero. El SVG no lleva texto: los rótulos son HTML posicionado sobre él, a 11 px, y por debajo de 620 se quedan solo los títulos.
 - **Medida:** a 900 el índice pasa a una sola columna.
@@ -235,10 +236,10 @@ Ninguna tarjeta lleva radio. Bordes de 1 px con `line` para separar; `line-stron
 
 **Secuencia de bloques.** Las cinco páginas se leen en el mismo orden:
 
-1. **Cabecera de página.** `section-heading`: antetítulo, `h1` en sans, sin remate forzado, y `portfolio-intro` con medida de 62ch —unos 75 caracteres a 16,8 px—, que es ya el techo de la regla de cuerpo: `ch` mide el cero, no la letra media, y 75ch llevarían la línea a 90 caracteres. El remate serif se reserva a la firma del perfil. El intro dice qué contiene la página y qué significa ahí el estado; si hay página hermana, la enlaza. Si la página tiene diagrama propio, va justo después del intro en `.page-diagram`, con 560 px de ancho máximo.
+1. **Cabecera de página.** `section-heading`: antetítulo, `h1` en sans, sin remate forzado, y `portfolio-intro` con medida de 62ch —unos 75 caracteres a 15 px—, que es ya el techo de la regla de cuerpo: `ch` mide el cero, no la letra media, y 75ch llevarían la línea a 90 caracteres. El remate serif se reserva a la firma del perfil. El intro dice qué contiene la página y qué significa ahí el estado; si hay página hermana, la enlaza. Si la página tiene diagrama propio, va justo después del intro en `.page-diagram`, con 560 px de ancho máximo.
 2. **Barra de control.** `portfolio-controls`: a la izquierda el total en prosa; a la derecha «Desplegar todos». El total cuenta grupos y filas, nunca estados.
-3. **Familia.** `lab-label` solo cuando la página mezcla dos naturalezas de artefacto. `ia.html` lo usa para separar «Guías» de «Resultados y límites». El rótulo lleva el token Label y la regla de 1 px va debajo, a 8 px del texto; el primer grupo empieza tras la regla y entre familias quedan 64 px de aire. Sin fondo y sin línea encima: la lista la abre la regla del rótulo y, cuando no hay rótulo, el borde superior de su primer grupo.
-4. **Grupo.** `details.module-group` por tipo, familia, capa o tema. El `summary` lleva punto de apertura, título del grupo, número de filas y control `+ / −`. El título nombra el tipo, familia, capa o tema, nunca un estado.
+3. **Familia.** `lab-label` solo cuando la página mezcla dos naturalezas de artefacto. `ia.html` lo usa para separar «Guías» de «Resultados y límites». El rótulo lleva el token Label y la regla de 1 px va debajo, a 8 px del texto; entre familias quedan 64 px de aire. Sin fondo ni línea encima: la lista la abre la regla del rótulo.
+4. **Grupo.** `details.module-group` por tipo, familia, capa o tema, en superficie `surface` con borde `line` (que pasa a `accent` al abrir o al pasar el ratón por la cabecera). El `summary` lleva punto de apertura, título del grupo, número de filas y control `+ / −`. El título nombra el tipo, familia, capa o tema, nunca un estado.
 5. **Filas.** `spec-table` con una `spec-row` por artefacto. La fila es la unidad de lectura y la única que declara estado.
 6. **Cierre.** `portfolio-cta` con dos enlaces: el repositorio y la fuente completa de la página —guía de lectura, tabla de estado o hoja de ruta.
 
@@ -257,7 +258,7 @@ Ninguna tarjeta lleva radio. Bordes de 1 px con `line` para separar; `line-stron
 | Página | Agrupa por | Fila | Estado | Contenido |
 |---|---|---|---|---|
 | `portfolio.html` | capa del modelo (5 grupos) | `spec-row` | insignia, una vez | 12 módulos |
-| `comicteca.html` | familia de control (5 grupos) | `spec-row` | insignia, una vez | 27 controles y límites |
+| `comicteca.html` | familia de control (6 grupos) | `spec-row` | insignia, una vez | 28 controles y límites |
 | `api.html` | familia de control (5 grupos) | `spec-row` | insignia, una vez | 28 controles y límites |
 | `eventos.html` | familia de control (2 grupos) | `spec-row` | insignia, una vez | 16 controles |
 | `ia.html` | guías por trabajo y resultados o límites por tema (7 grupos) | `spec-row` | insignia solo en resultados y límites | 9 guías y 14 resultados y límites |
@@ -278,15 +279,15 @@ Ninguna tarjeta lleva radio. Bordes de 1 px con `line` para separar; `line-stron
 
 **La clase fija el estado; la etiqueta no lo deduce.** `Validado en local` se queda en Validado; la clase Parcial usa `Parcial · local`. No se promueve ni degrada ningún estado por la etiqueta. «Fuera de alcance» es la forma de Pendiente cuando el límite es de alcance, no trabajo que falte. La insignia no promete más que la fila.
 
-**El color, solo en el texto.** La insignia tiene fondo transparente y borde `line`; el color de estado tiñe la etiqueta, no la caja. No hay estado en el fondo de una sección, en el borde de una fila, en el punto de un grupo, en un título ni en una barra. El color es refuerzo: el texto es el dato y el que lee un lector de pantalla.
+**El color, en la insignia.** El color de estado tiñe el texto y el fondo de la insignia al 18 % (`--state-*-bg`), con borde transparente. No hay estado en el fondo de una página, sección o tarjeta, en el borde de una fila, en el punto de un grupo, en un título ni en una barra. El color es refuerzo: el texto es el dato y el que lee un lector de pantalla.
 
-**La insignia.** Píldora de `999px`, borde de 1 px en `line`, `3px 8px`, etiqueta de 11 px en escritorio y 12 px a 620, en caja alta y peso 700, `white-space: nowrap`. El contraste se mide sobre la superficie real, 4,5:1 mínimo. No lleva icono propio ni cambia de forma entre páginas.
+**La insignia.** Píldora de `999px`, fondo teñido al 18 % y borde transparente, `4px 10px`, etiqueta de 11 px en escritorio y 12 px a 620, en caja alta y peso 750, `white-space: nowrap`. El contraste se mide sobre la superficie tintada real, 4,5:1 mínimo. No lleva icono propio ni cambia de forma entre páginas.
 
 **Estados compuestos.** Un texto que une dos estados —una validación con PIM parcial, por ejemplo— no lleva dos insignias ni el color del estado más alto. Se parte en dos filas si cada estado tiene evidencia propia, o se queda con el estado más bajo y el matiz en el texto.
 
 ## Fila tipo
 
-La misma fila sirve a `portfolio.html`, `comicteca.html`, `api.html`, `eventos.html` e `ia.html`. No hay tarjeta de módulo, caja por control ni rejilla de resultados: la página es una lista de grupos y cada grupo, una lista de filas.
+La misma fila sirve a `portfolio.html`, `comicteca.html`, `api.html`, `eventos.html` e `ia.html`. No hay tarjeta por módulo, caja por control ni rejilla de resultados: la página es una lista de grupos en superficie plana y cada grupo, una lista de filas.
 
 | Campo | Obligatorio | Qué lleva | Dónde |
 |---|---|---|---|
@@ -308,7 +309,7 @@ La misma fila sirve a `portfolio.html`, `comicteca.html`, `api.html`, `eventos.h
 
 En API, eventos e IA, el nombre es `span.spec-name` y no lleva detalle; la fila conserva las mismas columnas. En `ia.html`, las filas de guía usan `.spec-row--guide` y no llevan `.module-status`: nombre y enlace ocupan dos columnas.
 
-- **Escritorio:** tres columnas `minmax(0, 1fr) auto minmax(0, 13rem)`, 18 px de hueco, 11 px arriba y abajo, línea inferior al 55 % de `line`. Las filas de guía de `ia.html` usan dos columnas: nombre y enlace. La primera fila no lleva borde superior.
+- **Escritorio:** tres columnas `minmax(0, 1fr) auto minmax(0, 13rem)`, 16 px de hueco, 8 px arriba y abajo, línea inferior de 1 px con `line`. Las filas de guía de `ia.html` usan dos columnas: nombre y enlace. La primera fila no lleva borde superior.
 - **A 850 px:** dos columnas; el nombre ocupa las dos, la insignia queda a la izquierda y la evidencia a la derecha en la segunda línea.
 - **A 620 px:** igual, con el contador de grupo oculto.
 - **La fila no se mueve al abrir o cerrar el grupo:** el `details` abre debajo y la fila conserva su sitio.
@@ -333,7 +334,7 @@ En API, eventos e IA, el nombre es `span.spec-name` y no lleva detalle; la fila 
 
 ### Don't:
 - **Don't** introducir un segundo acento ni un hex suelto.
-- **Don't** poner el estado en títulos, contadores, fondos o bordes.
+- **Don't** poner el estado en títulos, contadores, fondos de página, sección o tarjeta, o bordes.
 - **Don't** convertir el estado en criterio de agrupación u orden.
 - **Don't** añadir una segunda insignia ni una tarjeta por artefacto.
 - **Don't** redondear una tarjeta ni poner un borde lateral de color.
