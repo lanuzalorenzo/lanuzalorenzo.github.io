@@ -1,12 +1,12 @@
       <!-- ========= LA APLICACIÓN PRINCIPAL — Comicteca, control a control ========= -->
-      <!-- estados: 2026-11-30 -->
+      <!-- estados: 2026-12-28 -->
       <section class="workload-section" id="comicteca" aria-labelledby="workload-title">
         <div class="frame">
           <div class="page-head">
           <div class="section-heading">
             <p class="eyebrow">La aplicación principal</p>
             <h1 id="workload-title">Comicteca, control a control.</h1>
-            <p class="portfolio-intro">Aplicación principal del portfolio: colección de cómics con Blazor WASM y API .NET 10, 135 pruebas y modelo de amenaza STRIDE. Es una herramienta de uso propio, no un producto. La forman una web Blazor WebAssembly en Static Web Apps, una API .NET 10 en Azure Container Apps y una base Azure SQL. Los controles compartidos —CORS, cabeceras y CSP, límite por IP, ProblemDetails, salud, Docker sin root, CodeQL y Trivy— llegan aquí después de estar en verde en el <a class="portfolio-workload" href="api.html">banco de pruebas</a>. Lo que sigue es lo que puedo demostrar hoy, con enlace a su prueba; el aviso de novedades sigue en diseño.</p>
+            <p class="portfolio-intro">Aplicación principal del portfolio: colección de cómics con Blazor WebAssembly y API .NET 10 en Docker local, autenticación local por clave o Entra ID con emisor de prueba, persistencia SQLite y 426 pruebas .NET, con modelo de amenaza STRIDE. Es una herramienta de uso propio, no un producto. La pila vive solo en la red de casa: web, API y SQLite en un mismo <code>compose.yaml</code>, con la colección real cargada desde un CSV montado fuera de Git. Los controles compartidos —CORS, cabeceras y CSP, límite por IP, ProblemDetails, salud, Docker sin root, CodeQL y Trivy— llegan aquí después de estar en verde en el <a class="portfolio-workload" href="api.html">banco de pruebas</a>. Lo que sigue es lo que puedo demostrar hoy, con enlace a su prueba.</p>
           </div>
 
             <div class="project-visual page-diagram">
@@ -39,20 +39,20 @@
                                 <path d="m306 141 6 6-6 6" />
                               </g>
                             </svg>
-              <span class="dl dl-boundary" style="left:10.00%;top:28.00%">SESIÓN ENTRA ID</span>
+              <span class="dl dl-boundary" style="left:10.00%;top:28.00%">RED LOCAL</span>
               <span class="dl dl-title" style="left:20.87%;top:47.00%">BLAZOR</span>
               <span class="dl dl-sub" style="left:20.87%;top:53.00%">WebAssembly</span>
               <span class="dl dl-title" style="left:50.00%;top:47.00%">API .NET</span>
               <span class="dl dl-sub" style="left:50.00%;top:53.00%">por capas</span>
               <span class="dl dl-title" style="left:79.13%;top:47.00%">SQLITE</span>
-              <span class="dl dl-sub" style="left:79.13%;top:53.00%">Azure SQL</span>
+              <span class="dl dl-sub" style="left:79.13%;top:53.00%">volumen Docker</span>
               <span class="dl dl-workload" style="left:50.00%;top:88.00%">COMICTECA</span>
             </div>
           </div>
 
           <div class="portfolio-controls">
-            <p>6 grupos · 28 controles y límites.</p>
-            <button class="button button-quiet portfolio-expand" type="button" data-expand-all="#comicteca" aria-expanded="false" aria-controls="comicteca-aplicacion comicteca-controles comicteca-identidad comicteca-entrega comicteca-alcance comicteca-android">Desplegar todos</button>
+            <p>6 grupos · 23 controles y límites.</p>
+            <button class="button button-quiet portfolio-expand" type="button" data-expand-all="#comicteca" aria-expanded="false" aria-controls="comicteca-aplicacion comicteca-controles comicteca-acceso comicteca-entrega comicteca-alcance comicteca-android">Desplegar todos</button>
           </div>
 
           <div class="module-groups">
@@ -61,35 +61,45 @@
               <summary class="module-group-head">
                 <span class="group-dot" aria-hidden="true"></span>
                 <span class="group-title">La aplicación</span>
-                <span class="group-count">5 controles</span>
+                <span class="group-count">7 controles</span>
                 <span class="group-toggle" aria-hidden="true"></span>
               </summary>
               <div class="module-group-body">
                 <div class="spec-table" role="list">
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Carga la colección desde el CSV de demostración</span>
+                    <span class="spec-name">Dominio del Catálogo y de la cuenta</span>
                     <span class="module-status status-validated">Validado en local</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/datos.md" target="_blank" rel="noreferrer">docs/datos.md <span aria-hidden="true">↗</span></a>
-                  </div>
-                  <div class="spec-row" role="listitem">
-                    <span class="spec-name">Agrupa por serie y editorial y resume los tomos</span>
-                    <span class="module-status status-validated">Validado</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Busca por título y editorial</span>
-                    <span class="module-status status-partial">Parcial · sin prueba</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/src/Comicteca.Web/Pages/Home.razor" target="_blank" rel="noreferrer">Home.razor <span aria-hidden="true">↗</span></a>
+                    <span class="spec-name">API de «Mi colección»</span>
+                    <span class="module-status status-validated">Validado en local</span>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Alta y baja de series y tomos desde la web</span>
-                    <span class="module-status status-validated">Validado en CI</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/tree/main/tests/e2e" target="_blank" rel="noreferrer">tests/e2e <span aria-hidden="true">↗</span></a>
+                    <span class="spec-name">Estados de cuenta</span>
+                    <span class="module-status status-validated">Validado en local</span>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Alta y baja de series y tomos por API</span>
-                    <span class="module-status status-validated">Validado</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/src/Comicteca.Application/ISerieWriter.cs" target="_blank" rel="noreferrer">ISerieWriter.cs <span aria-hidden="true">↗</span></a>
+                    <span class="spec-name">Catálogo y mantenimiento</span>
+                    <span class="module-status status-validated">Validado en local</span>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
+                  </div>
+                  <div class="spec-row" role="listitem">
+                    <span class="spec-name">Búsqueda por EAN/ISBN</span>
+                    <span class="module-status status-validated">Validado en local</span>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
+                  </div>
+                  <div class="spec-row" role="listitem">
+                    <span class="spec-name">Conciliación y cuarentena</span>
+                    <span class="module-status status-validated">Validado en local</span>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
+                  </div>
+                  <div class="spec-row" role="listitem">
+                    <span class="spec-name">Auditoría</span>
+                    <span class="module-status status-validated">Validado en local</span>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
                   </div>
                 </div>
               </div>
@@ -110,8 +120,8 @@
                     <a class="module-link" href="https://github.com/lanuzalorenzo/shared-dotnet" target="_blank" rel="noreferrer">LL.Security <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Cabeceras de seguridad y CSP en la API y en la web</span>
-                    <span class="module-status status-validated">Validado en local y CI</span>
+                    <span class="spec-name">Cabeceras de seguridad y CSP en la web</span>
+                    <span class="module-status status-validated">Validado en local</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
@@ -121,7 +131,7 @@
                   </div>
                   <div class="spec-row" role="listitem">
                     <span class="spec-name">Cuerpo de petición limitado a 16 KB</span>
-                    <span class="module-status status-validated">Validado en Docker</span>
+                    <span class="module-status status-validated">Validado en local y CI</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
@@ -131,50 +141,48 @@
                   </div>
                   <div class="spec-row" role="listitem">
                     <span class="spec-name">Salud anónima sin datos de la colección</span>
-                    <span class="module-status status-validated">Validado en local</span>
+                    <span class="module-status status-validated">Validado en local y CI</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/src/Comicteca.Api/Program.cs" target="_blank" rel="noreferrer">Program.cs <span aria-hidden="true">↗</span></a>
                   </div>
                 </div>
               </div>
             </details>
 
-            <details class="module-group" id="comicteca-identidad">
+            <details class="module-group" id="comicteca-acceso">
               <summary class="module-group-head">
                 <span class="group-dot" aria-hidden="true"></span>
-                <span class="group-title">Identidad y datos</span>
-                <span class="group-count">6 controles</span>
+                <span class="group-title">Acceso y datos</span>
+                <span class="group-count">5 controles</span>
                 <span class="group-toggle" aria-hidden="true"></span>
               </summary>
               <div class="module-group-body">
                 <div class="spec-table" role="list">
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Entra ID con una sola cuenta permitida, con emisor de prueba y tenant real</span>
-                    <span class="module-status status-validated">Validado en local y CI</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
-                  </div>
-                  <div class="spec-row" role="listitem">
-                    <span class="spec-name">La API no arranca sin los valores de autenticación</span>
+                    <span class="spec-name">Autenticación local sin modo abierto</span>
                     <span class="module-status status-validated">Validado en local</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/adr/0006-autenticacion-siempre.md" target="_blank" rel="noreferrer">ADR 0006 <span aria-hidden="true">↗</span></a>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/migracion-local.md" target="_blank" rel="noreferrer">migracion-local.md <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Rastro de cada escritura con la cuenta que la hizo</span>
+                    <div class="spec-copy">
+                      <span class="spec-name">Web en Chromium con sesión y cinco anchos</span>
+                      <span class="spec-detail">Local: 171 comprobaciones en verde y 1 observada (la API no revoca una clave copiada tras cerrar sesión); Entra ID de prueba en verde.</span>
+                    </div>
+                    <span class="module-status status-validated">Validado en local</span>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/tree/main/tests/e2e" target="_blank" rel="noreferrer">tests/e2e <span aria-hidden="true">↗</span></a>
+                  </div>
+                  <div class="spec-row" role="listitem">
+                    <span class="spec-name">Aviso de privacidad</span>
                     <span class="module-status status-validated">Validado en local</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Alta y baja con la cuenta real desde la web publicada</span>
-                    <span class="module-status status-validated">Validado</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
+                    <span class="spec-name">Pila Docker local con API, web y proxy</span>
+                    <span class="module-status status-validated">Validado en local</span>
+                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/compose.yaml" target="_blank" rel="noreferrer">compose.yaml <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Dos identidades en la base: migración y aplicación</span>
-                    <span class="module-status status-validated">Validado</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
-                  </div>
-                  <div class="spec-row" role="listitem">
-                    <span class="spec-name">Copia de la base restaurable e íntegra, en local y en Azure SQL</span>
-                    <span class="module-status status-validated">Validado · copia manual</span>
+                    <span class="spec-name">Copia SQLite restaurable e íntegra</span>
+                    <span class="module-status status-validated">Validado en local</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/pruebas.md" target="_blank" rel="noreferrer">docs/pruebas.md <span aria-hidden="true">↗</span></a>
                   </div>
                 </div>
@@ -185,43 +193,26 @@
               <summary class="module-group-head">
                 <span class="group-dot" aria-hidden="true"></span>
                 <span class="group-title">Entrega y CI</span>
-                <span class="group-count">7 controles</span>
+                <span class="group-count">3 controles</span>
                 <span class="group-toggle" aria-hidden="true"></span>
               </summary>
               <div class="module-group-body">
                 <div class="spec-table" role="list">
                   <div class="spec-row" role="listitem">
                     <span class="spec-name">Compilación en Release sin avisos y formato</span>
-                    <span class="module-status status-validated">Validado en CI</span>
+                    <span class="module-status status-validated">Validado en local</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/.github/workflows/ci.yml" target="_blank" rel="noreferrer">ci.yml <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Interfaz en Chromium a 375 px con sesión</span>
-                    <span class="module-status status-validated">Validado en CI</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/tree/main/tests/e2e" target="_blank" rel="noreferrer">tests/e2e <span aria-hidden="true">↗</span></a>
-                  </div>
-                  <div class="spec-row" role="listitem">
-                    <span class="spec-name">Gitleaks sobre el historial completo</span>
-                    <span class="module-status status-validated">Validado en CI</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/.github/workflows/ci.yml" target="_blank" rel="noreferrer">ci.yml <span aria-hidden="true">↗</span></a>
-                  </div>
-                  <div class="spec-row" role="listitem">
-                    <span class="spec-name">CodeQL con el conjunto <code>security-extended</code></span>
-                    <span class="module-status status-validated">Validado en CI</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/.github/workflows/ci.yml" target="_blank" rel="noreferrer">ci.yml <span aria-hidden="true">↗</span></a>
-                  </div>
-                  <div class="spec-row" role="listitem">
-                    <span class="spec-name">Trivy sobre las dos imágenes y web sin root</span>
-                    <span class="module-status status-validated">Validado en CI</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/.github/workflows/ci.yml" target="_blank" rel="noreferrer">ci.yml <span aria-hidden="true">↗</span></a>
-                  </div>
-                  <div class="spec-row" role="listitem">
-                    <span class="spec-name">135 pruebas .NET correctas en la solución</span>
+                    <span class="spec-name">426 pruebas .NET correctas en la solución</span>
                     <span class="module-status status-validated">Validado en local</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/pruebas.md" target="_blank" rel="noreferrer">pruebas.md <span aria-hidden="true">↗</span></a>
                   </div>
                   <div class="spec-row" role="listitem">
-                    <span class="spec-name">Despliegue en Azure: web, API y Azure SQL</span>
+                    <div class="spec-copy">
+                      <span class="spec-name">Recursos y presupuesto de Azure retirados</span>
+                      <span class="spec-detail">Grupo de recursos y presupuesto borrados y comprobados sin restos de Comicteca el 28 de diciembre de 2026.</span>
+                    </div>
                     <span class="module-status status-validated">Validado</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
                   </div>
@@ -233,21 +224,11 @@
               <summary class="module-group-head">
                 <span class="group-dot" aria-hidden="true"></span>
                 <span class="group-title">Alcance y límites</span>
-                <span class="group-count">3 límites</span>
+                <span class="group-count">1 límite</span>
                 <span class="group-toggle" aria-hidden="true"></span>
               </summary>
               <div class="module-group-body">
                 <div class="spec-table" role="list">
-                  <div class="spec-row" role="listitem">
-                    <span class="spec-name">Varias personas con su cuenta</span>
-                    <span class="module-status status-pending">Pendiente</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
-                  </div>
-                  <div class="spec-row" role="listitem">
-                    <span class="spec-name">Renovación de MSAL bajo la CSP</span>
-                    <span class="module-status status-pending">Pendiente</span>
-                    <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca/blob/main/docs/capacidades.md" target="_blank" rel="noreferrer">capacidades.md <span aria-hidden="true">↗</span></a>
-                  </div>
                   <div class="spec-row" role="listitem">
                     <span class="spec-name">Aviso de novedades por serie</span>
                     <span class="module-status status-design">Diseño</span>
@@ -256,8 +237,6 @@
                 </div>
               </div>
             </details>
-
-            <p class="lab-label">Cliente Android</p>
 
             <details class="module-group" id="comicteca-android">
               <summary class="module-group-head">
@@ -271,7 +250,7 @@
                   <div class="spec-row" role="listitem">
                     <div class="spec-copy">
                       <span class="spec-name">Cliente Android en .NET MAUI</span>
-                      <span class="spec-detail">Cliente .NET MAUI sobre la misma API y Entra ID; el APK se instala sin Google Play y falta probarlo en un móvil físico.</span>
+                      <span class="spec-detail">261 pruebas del núcleo en verde el 28 de diciembre de 2026, con sesión local y Entra ID de prueba, SecureStorage, renovación, «Mi colección», detalle, Catálogo, Privacidad, diagnóstico y cuarentena; el APK no se pudo compilar en el equipo local por falta de Android SDK/JDK.</span>
                     </div>
                     <span class="module-status status-partial">Parcial</span>
                     <a class="module-link" href="https://github.com/lanuzalorenzo/comicteca" target="_blank" rel="noreferrer">repositorio <span aria-hidden="true">↗</span></a>
